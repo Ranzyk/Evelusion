@@ -51,7 +51,6 @@
         .hero h1 { font-size: 38px; margin: 0 0 15px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(180deg, #fff 30%, #7a7a8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero p { color: var(--gray); font-size: 15px; max-width: 600px; margin: 0 auto 30px; line-height: 1.5; }
         
-        /* Ровная и красивая карточка скачивания */
         .download-container { max-width: 450px; margin: 0 auto 50px; padding: 0 20px; animation: fadeIn 1s ease 0.4s both; }
         .download-card { background: var(--card); border: 2px solid var(--accent); border-radius: 20px; padding: 40px 30px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(255,0,60,0.15); transition: transform 0.3s, box-shadow 0.3s; }
         .download-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(255,0,60,0.3); }
@@ -88,7 +87,6 @@
         .gen-btn:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(0,255,204,0.5); }
         #generatedKeysList { margin-top: 15px; font-family: monospace; font-size: 13px; color: var(--admin-color); word-break: break-all; }
 
-        /* Footer */
         footer { max-width: 800px; margin: 40px auto; text-align: center; padding: 20px; color: var(--gray); font-size: 12px; border-top: 1px solid var(--border); }
         .footer-warning { color: var(--accent); font-weight: bold; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
         .reset-link { color: #fff; background: rgba(255,0,60,0.15); border: 1px solid rgba(255,0,60,0.4); border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; padding: 8px 16px; margin-top: 15px; transition: 0.3s; display: inline-block; }
@@ -136,6 +134,7 @@
                 <option value="en">EN</option>
                 <option value="ru">RU</option>
                 <option value="es">ES</option>
+                <option value="kk">KK</option>
                 <option value="ko">KO</option>
                 <option value="ja">JA</option>
                 <option value="zh">ZH</option>
@@ -159,7 +158,6 @@
         <p data-lang="hero_desc">Experience absolute dominance with our high-performance toolkit. Advanced Aimbot, precise Visuals, and uncompromised security.</p>
     </div>
     
-    <!-- Красивая и ровная карточка скачивания -->
     <div class="download-container" id="download">
         <div class="download-card">
             <h3>Evelusion Loader</h3>
@@ -232,6 +230,14 @@
                 footer_warn: "No apto para usuarios comunes", footer_reset: "Cambiar Clave (Restablecer IP)",
                 nav_dl: "Descargar", nav_comm: "Comunidad"
             },
+            kk: {
+                status: "ЖҮЙЕ КҮЙІ: АНЫҚТАЛҒАН ЖОҚ", hero_title: "ЭЛИТАЛЫҚ CS2 БАҒДАРЛАМАСЫ", hero_desc: "Біздің жоғары өнімді құралдар жиынтығымен абсолютті үстемдікке қол жеткізіңіз.",
+                f1: "VAC айналып өту және қауіпсіздік", f2: "Лезде автоматты жаңарту", f3: "Конфигурацияларды бұлтты сақтау", btn_dl: "ЛОДЕРДІ ЖҮКТЕП АЛУ",
+                forum_title: "Қауымдастық және талқылау", ph_name: "Сіздің атыңыз", ph_msg: "Хабарлама енгізіңіз...", btn_post: "Жіберу",
+                admin_desc: "Бір реттік кіру кілттерін жасау:", btn_gen: "Жаңа кілт жасау",
+                footer_warn: "Қарапайым қолданушыларға арналмаған", footer_reset: "Қолжетімділік кілтін ауыстыру (IP тазарту)",
+                nav_dl: "Жүктеу", nav_comm: "Қауымдастық"
+            },
             ko: {
                 status: "시스템 상태: 감지됨 없음", hero_title: "엘리트 CS2 소프트웨어", hero_desc: "최고의 툴킷으로 절대적인 우위를 경험하세요.",
                 f1: "VAC 우회 및 보안", f2: "즉시 자동 업데이트", f3: "설정 클라우드 스토리지", btn_dl: "로더 다운로드",
@@ -278,11 +284,11 @@
             localStorage.setItem('evelusion_lang', lang);
             document.querySelectorAll('[data-lang]').forEach(el => {
                 const key = el.getAttribute('data-lang');
-                if (translations[lang][key]) el.textContent = translations[lang][key];
+                if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
             });
             document.querySelectorAll('[data-lang-ph]').forEach(el => {
                 const key = el.getAttribute('data-lang-ph');
-                if (translations[lang][key]) el.placeholder = translations[lang][key];
+                if (translations[lang] && translations[lang][key]) el.placeholder = translations[lang][key];
             });
         }
 
@@ -428,6 +434,13 @@
             const list = document.getElementById('generatedKeysList');
             list.innerHTML = customKeys.map(k => `<div>${k.code} — [${k.used ? 'USED' : 'ACTIVE'}]</div>`).join('');
         }
+
+        // Синхронизация сообщений форума для всех через глобальный localStorage (имитация общего чата для GitHub Pages)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'evelusion_posts') {
+                loadPosts();
+            }
+        });
 
         function loadPosts() {
             const container = document.getElementById('posts-container');
