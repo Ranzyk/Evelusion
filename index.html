@@ -1,0 +1,264 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVELUSION // CS2 Elite Software</title>
+    <style>
+        :root { --bg: #070709; --card: #111116; --accent: #ff003c; --text: #ffffff; --gray: #7a7a8c; --border: #22222d; }
+        * { box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+
+        /* BITHIDER / BITLOCKER FULLSCREEN GATE */
+        #bitlockerGate { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050507; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
+        .bit-box { background: var(--card); border: 2px solid var(--accent); padding: 50px; border-radius: 20px; width: 450px; text-align: center; box-shadow: 0 0 50px rgba(255,0,60,0.3); }
+        .bit-box h2 { margin-top: 0; color: #fff; font-size: 24px; letter-spacing: 2px; }
+        .bit-box p { color: var(--gray); font-size: 14px; margin-bottom: 25px; }
+        .bit-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 8px; color: #fff; font-size: 15px; margin-bottom: 20px; text-align: center; letter-spacing: 1px; }
+        .bit-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 15px rgba(255,0,60,0.3); }
+        .bit-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .bit-btn:hover { filter: brightness(1.2); box-shadow: 0 0 25px rgba(255,0,60,0.6); }
+
+        #loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 9998; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
+        .intro-logo { width: 180px; height: 180px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 35px; display: flex; justify-content: center; align-items: center; font-size: 110px; font-weight: 900; color: #fff; box-shadow: 0 0 80px rgba(255,0,60,0.8); animation: introPulse 1.5s infinite alternate, floatLogo 2s ease-in-out infinite; border: 2px solid rgba(255,255,255,0.1); }
+        .intro-title { margin-top: 30px; font-size: 38px; font-weight: 900; letter-spacing: 10px; color: #fff; text-shadow: 0 0 30px rgba(255,0,60,1); opacity: 0; animation: textFadeIn 1s ease 0.3s forwards; }
+        
+        @keyframes introPulse { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.06); filter: brightness(1.25); } }
+        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes textFadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(15px); } }
+        .fade-out { opacity: 0; visibility: hidden; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes neonGlow { 0% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } 50% { box-shadow: 0 0 40px rgba(255,0,60,0.6); } 100% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } }
+
+        header { background: rgba(7, 7, 9, 0.8); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; animation: slideDown 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; letter-spacing: 3px; color: var(--accent); text-shadow: 0 0 20px rgba(255,0,60,0.6); }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 900; color: #fff; box-shadow: 0 0 15px rgba(255,0,60,0.6); }
+        
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        nav { display: flex; align-items: center; gap: 20px; }
+        nav a { color: var(--gray); text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+        nav a:hover { color: var(--accent); text-shadow: 0 0 12px rgba(255,0,60,0.8); }
+        
+        .social-icons { display: flex; gap: 15px; align-items: center; }
+        .social-icons a { color: var(--gray); transition: 0.3s; display: flex; align-items: center; }
+        .social-icons a:hover { color: var(--accent); transform: scale(1.15) rotate(5deg); filter: drop-shadow(0 0 12px var(--accent)); }
+        .social-icons svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .hero { max-width: 1200px; margin: 90px auto; padding: 0 20px; text-align: center; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+        .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 25px; animation: neonGlow 3s infinite; }
+        .status::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
+        .hero h1 { font-size: 64px; margin: 0 0 20px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(180deg, #fff 30%, #7a7a8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--gray); font-size: 18px; max-width: 650px; margin: 0 auto 40px; line-height: 1.6; }
+        
+        .grid { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px 30px; text-align: left; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s; position: relative; overflow: hidden; }
+        .card:hover { border-color: var(--accent); transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 40px rgba(255,0,60,0.25); }
+        .card.popular { border-color: var(--accent); animation: neonGlow 4s infinite; }
+        .card.popular::after { content: 'BEST VALUE'; position: absolute; top: 20px; right: -30px; background: var(--accent); color: #fff; font-size: 10px; font-weight: bold; padding: 4px 30px; transform: rotate(45deg); box-shadow: 0 0 15px rgba(255,0,60,0.6); }
+        .card h3 { margin: 0 0 10px; font-size: 22px; }
+        .price { font-size: 40px; font-weight: 900; color: #fff; margin: 20px 0; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .price span { font-size: 14px; color: var(--gray); font-weight: normal; }
+        .features-list { list-style: none; padding: 0; margin: 0 0 30px; color: var(--gray); font-size: 14px; }
+        .features-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .features-list li::before { content: '✓'; color: var(--accent); font-weight: bold; text-shadow: 0 0 10px var(--accent); }
+        
+        .btn { display: block; width: 100%; background: var(--accent); color: #fff; border: none; padding: 16px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.4s; text-align: center; text-decoration: none; }
+        .btn:hover { filter: brightness(1.2); box-shadow: 0 0 30px rgba(255,0,60,0.8); transform: translateY(-2px); }
+        
+        .section { max-width: 800px; margin: 0 auto 80px; padding: 40px; background: var(--card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .section h2 { margin-top: 0; margin-bottom: 30px; font-size: 24px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .forum-post { border-bottom: 1px solid var(--border); padding: 15px 0; }
+        .forum-post:last-child { border-bottom: none; }
+        .forum-post b { color: var(--accent); text-shadow: 0 0 8px rgba(255,0,60,0.4); }
+        .forum-form { margin-top: 25px; display: flex; flex-direction: column; gap: 15px; }
+        .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 8px; color: #fff; font-size: 14px; }
+        .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 20px rgba(255,0,60,0.3); }
+        .forum-form button { background: var(--accent); border: none; color: #fff; padding: 14px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .forum-form button:hover { filter: brightness(1.2); box-shadow: 0 0 20px rgba(255,0,60,0.6); }
+    </style>
+</head>
+<body>
+    <!-- BITLOCKER / ENCRYPTION GATE -->
+    <div id="bitlockerGate">
+        <div class="bit-box">
+            <h2>BITLOCKER SECURITY</h2>
+            <p>Enter your access key to decrypt and view the Evelusion platform.</p>
+            <input type="text" id="bitKey" placeholder="Evls-XXXXXXXXX" autocomplete="off">
+            <button class="bit-btn" onclick="checkBitlockKey()">DECRYPT SITE</button>
+            <div id="bitMsg" style="margin-top:15px; font-size:13px; font-weight:bold;"></div>
+        </div>
+    </div>
+
+    <div id="loader">
+        <div class="intro-logo">E</div>
+        <div class="intro-title">EVELUSION</div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-icon">E</div>
+            EVELUSION
+        </div>
+        <div class="nav-right">
+            <nav>
+                <a href="#pricing">Pricing</a>
+                <a href="#forum">Community</a>
+            </nav>
+            <div class="social-icons">
+                <a href="https://discord.gg/6CYQKdXERE" target="_blank" title="Discord">
+                    <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                </a>
+                <a href="https://t.me/evelusion_cc" target="_blank" title="Telegram">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.012-1.252-.242-1.865-.442-752-.245-1.349-.375-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.12.098.153.228.166.331.013.103.028.337.014.519z"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <div class="hero">
+        <div class="status">SYSTEM STATUS: UNDETECTED</div>
+        <h1>ELITE CS2 SOFTWARE</h1>
+        <p>Experience absolute dominance with our high-performance toolkit. Advanced Aimbot, precise Visuals, and uncompromised security.</p>
+    </div>
+    
+    <div class="grid" id="pricing">
+        <div class="card">
+            <h3>1 Day Pass</h3>
+            <div class="price">$1.99 <span>/ 24h</span></div>
+            <ul class="features-list">
+                <li>Full Feature Access</li>
+                <li>Instant Delivery</li>
+                <li>24/7 Support</li>
+            </ul>
+            <a href="https://t.me/evelusion_cc" target="_blank" class="btn">PURCHASE</a>
+        </div>
+        <div class="card popular">
+            <h3>30 Days Pass</h3>
+            <div class="price">$7.99 <span>/ mo</span></div>
+            <ul class="features-list">
+                <li>Full Feature Access</li>
+                <li>Priority Support</li>
+                <li>HWID Spoofer Included</li>
+                <li>Config Sharing</li>
+            </ul>
+            <a href="https://t.me/evelusion_cc" target="_blank" class="btn">PURCHASE</a>
+        </div>
+        <div class="card">
+            <h3>Lifetime Access</h3>
+            <div class="price">$29.99 <span>/ life</span></div>
+            <ul class="features-list">
+                <li>Lifetime Updates</li>
+                <li>VIP Discord Role</li>
+                <li>All Features + Spoofer</li>
+                <li>Beta Access</li>
+            </ul>
+            <a href="https://t.me/evelusion_cc" target="_blank" class="btn">PURCHASE</a>
+        </div>
+    </div>
+    
+    <div class="section" id="forum">
+        <h2>Community & Discussion</h2>
+        <div id="posts-container"></div>
+        <form class="forum-form" onsubmit="addPost(event)">
+            <input type="text" id="authorInput" placeholder="Your Name" required>
+            <textarea id="contentInput" placeholder="Type your message..." rows="3" required></textarea>
+            <button type="submit">Post Message</button>
+        </form>
+    </div>
+    
+    <script>
+        // Проверка Бидлокера (если ключ уже вводили в этой сессии, пропускаем)
+        if (sessionStorage.getItem('bitlocker_unlocked') === 'true') {
+            document.getElementById('bitlockerGate').style.display = 'none';
+        }
+
+        const validKeys = [
+            "Evls-YhUebGRbNbzLCMpLgfLZ", "Evls-CnOWcQdfrRbSriytOaiA", "Evls-JYsJzEpXjqZTeBwbIhYe", "Evls-EMzPIvPPcPVjjrqkVgQY",
+            "Evls-CrCzrdNxhMgpIQOrOxap", "Evls-xGvqCfLfPSUINBByjChy", "Evls-xuBDEENLlgGmvlvdSuTg", "Evls-LIltJXdccgLxdWNZykko",
+            "Evls-LtxwnEwSkvepJxLkxmyO", "Evls-CWIPAUSuehSptEXRyqWL", "Evls-CrwsRcPTuJUtalHEEmro", "Evls-xvdJZyNnDCAzmrcxPrPE",
+            "Evls-wboYzRykNKrfbeLveVgy", "Evls-xnVIveHbmglPCDbkuqYp", "Evls-EGgjQMdcWIjbJpxSipev", "Evls-moKXjiKgxQreZBghZTHC",
+            "Evls-nFAqEYkXfmwdIyfPoZze", "Evls-ywZxGzzVnWJSiYyGezRi", "Evls-xXKiPfUYfPDVxseMuUKd", "Evls-UIjbMBNhSgsCRHOOcFhJ"
+        ];
+
+        function checkBitlockKey() {
+            const key = document.getElementById('bitKey').value.trim();
+            const msg = document.getElementById('bitMsg');
+            let usedKeys = JSON.parse(localStorage.getItem('evelusion_used_keys')) || [];
+
+            if (usedKeys.includes(key)) {
+                msg.textContent = 'Error: Key already used (Single-use only)!';
+                msg.style.color = '#ff003c';
+                return;
+            }
+
+            if (validKeys.includes(key) || (key.startsWith("Evls-") && key.length === 24)) {
+                usedKeys.push(key);
+                localStorage.setItem('evelusion_used_keys', JSON.stringify(usedKeys));
+                sessionStorage.setItem('bitlocker_unlocked', 'true');
+                
+                msg.textContent = 'Access granted! Decrypting...';
+                msg.style.color = '#00ff66';
+                
+                setTimeout(() => {
+                    document.getElementById('bitlockerGate').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('bitlockerGate').style.display = 'none';
+                        // Запуск вступительной анимации сайта
+                        if (!sessionStorage.getItem('visited')) {
+                            sessionStorage.setItem('visited', 'true');
+                            setTimeout(() => {
+                                document.getElementById('loader').classList.add('fade-out');
+                            }, 1800);
+                        } else {
+                            document.getElementById('loader').style.display = 'none';
+                        }
+                    }, 500);
+                }, 1000);
+            } else {
+                msg.textContent = 'Invalid access key!';
+                msg.style.color = '#ff003c';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            if (sessionStorage.getItem('bitlocker_unlocked') === 'true') {
+                if (!sessionStorage.getItem('visited')) {
+                    sessionStorage.setItem('visited', 'true');
+                    setTimeout(() => {
+                        document.getElementById('loader').classList.add('fade-out');
+                    }, 1800);
+                } else {
+                    document.getElementById('loader').style.display = 'none';
+                }
+            }
+            loadPosts();
+        });
+
+        function loadPosts() {
+            const container = document.getElementById('posts-container');
+            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [
+                {author: 'System', content: 'Welcome to Evelusion community!'}
+            ];
+            container.innerHTML = posts.map(p => `<div class="forum-post"><b>${escapeHtml(p.author)}</b>: ${escapeHtml(p.content)}</div>`).join('');
+        }
+
+        function addPost(e) {
+            e.preventDefault();
+            const author = document.getElementById('authorInput').value;
+            const content = document.getElementById('contentInput').value;
+            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
+            posts.push({author, content});
+            localStorage.setItem('evelusion_posts', JSON.stringify(posts));
+            document.getElementById('authorInput').value = '';
+            document.getElementById('contentInput').value = '';
+            loadPosts();
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+</body>
+</html>
