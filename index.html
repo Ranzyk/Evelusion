@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EVELUSION // CS2 Elite Software</title>
     <style>
         :root { --bg: #070709; --card: #111116; --accent: #ff003c; --text: #ffffff; --gray: #7a7a8c; --border: #22222d; }
@@ -10,81 +11,93 @@
         body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
 
         /* BITHIDER / BITLOCKER FULLSCREEN GATE */
-        #bitlockerGate { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050507; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-        .bit-box { background: var(--card); border: 2px solid var(--accent); padding: 50px; border-radius: 20px; width: 450px; text-align: center; box-shadow: 0 0 50px rgba(255,0,60,0.3); }
-        .bit-box h2 { margin-top: 0; color: #fff; font-size: 24px; letter-spacing: 2px; }
-        .bit-box p { color: var(--gray); font-size: 14px; margin-bottom: 25px; }
+        #bitlockerGate { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050507; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; padding: 20px; }
+        .bit-box { background: var(--card); border: 2px solid var(--accent); padding: 40px 30px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 0 50px rgba(255,0,60,0.3); }
+        .bit-box h2 { margin-top: 0; color: #fff; font-size: 22px; letter-spacing: 2px; }
+        .bit-box p { color: var(--gray); font-size: 13px; margin-bottom: 25px; }
         .bit-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 8px; color: #fff; font-size: 15px; margin-bottom: 20px; text-align: center; letter-spacing: 1px; }
         .bit-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 15px rgba(255,0,60,0.3); }
         .bit-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
         .bit-btn:hover { filter: brightness(1.2); box-shadow: 0 0 25px rgba(255,0,60,0.6); }
 
         #loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 9998; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
-        .intro-logo { width: 180px; height: 180px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 35px; display: flex; justify-content: center; align-items: center; font-size: 110px; font-weight: 900; color: #fff; box-shadow: 0 0 80px rgba(255,0,60,0.8); animation: introPulse 1.5s infinite alternate, floatLogo 2s ease-in-out infinite; border: 2px solid rgba(255,255,255,0.1); }
-        .intro-title { margin-top: 30px; font-size: 38px; font-weight: 900; letter-spacing: 10px; color: #fff; text-shadow: 0 0 30px rgba(255,0,60,1); opacity: 0; animation: textFadeIn 1s ease 0.3s forwards; }
+        .intro-logo { width: 140px; height: 140px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 30px; display: flex; justify-content: center; align-items: center; font-size: 90px; font-weight: 900; color: #fff; box-shadow: 0 0 60px rgba(255,0,60,0.8); animation: introPulse 1.5s infinite alternate, floatLogo 2s ease-in-out infinite; border: 2px solid rgba(255,255,255,0.1); }
+        .intro-title { margin-top: 25px; font-size: 30px; font-weight: 900; letter-spacing: 8px; color: #fff; text-shadow: 0 0 25px rgba(255,0,60,1); opacity: 0; animation: textFadeIn 1s ease 0.3s forwards; }
         
         @keyframes introPulse { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.06); filter: brightness(1.25); } }
-        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @keyframes textFadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(15px); } }
         .fade-out { opacity: 0; visibility: hidden; }
 
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
         @keyframes neonGlow { 0% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } 50% { box-shadow: 0 0 40px rgba(255,0,60,0.6); } 100% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } }
 
-        header { background: rgba(7, 7, 9, 0.8); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; animation: slideDown 1s cubic-bezier(0.16, 1, 0.3, 1); }
-        .logo { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; letter-spacing: 3px; color: var(--accent); text-shadow: 0 0 20px rgba(255,0,60,0.6); }
-        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 900; color: #fff; box-shadow: 0 0 15px rgba(255,0,60,0.6); }
+        header { background: rgba(7, 7, 9, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; animation: slideDown 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; letter-spacing: 2px; color: var(--accent); text-shadow: 0 0 15px rgba(255,0,60,0.6); }
+        .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: 900; color: #fff; box-shadow: 0 0 10px rgba(255,0,60,0.6); }
         
-        .nav-right { display: flex; align-items: center; gap: 30px; }
-        nav { display: flex; align-items: center; gap: 20px; }
-        nav a { color: var(--gray); text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
-        nav a:hover { color: var(--accent); text-shadow: 0 0 12px rgba(255,0,60,0.8); }
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        nav { display: flex; align-items: center; gap: 15px; }
+        nav a { color: var(--gray); text-decoration: none; font-weight: 600; font-size: 13px; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
         
-        .social-icons { display: flex; gap: 15px; align-items: center; }
+        .social-icons { display: flex; gap: 10px; align-items: center; }
         .social-icons a { color: var(--gray); transition: 0.3s; display: flex; align-items: center; }
-        .social-icons a:hover { color: var(--accent); transform: scale(1.15) rotate(5deg); filter: drop-shadow(0 0 12px var(--accent)); }
-        .social-icons svg { width: 20px; height: 20px; fill: currentColor; }
+        .social-icons a:hover { color: var(--accent); }
+        .social-icons svg { width: 18px; height: 18px; fill: currentColor; }
 
-        .hero { max-width: 1200px; margin: 90px auto; padding: 0 20px; text-align: center; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
-        .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 25px; animation: neonGlow 3s infinite; }
-        .status::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); }
-        .hero h1 { font-size: 64px; margin: 0 0 20px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(180deg, #fff 30%, #7a7a8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { color: var(--gray); font-size: 18px; max-width: 650px; margin: 0 auto 40px; line-height: 1.6; }
+        .hero { max-width: 1200px; margin: 60px auto 40px; padding: 0 20px; text-align: center; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+        .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; animation: neonGlow 3s infinite; }
+        .status::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
+        .hero h1 { font-size: 38px; margin: 0 0 15px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(180deg, #fff 30%, #7a7a8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--gray); font-size: 15px; max-width: 600px; margin: 0 auto 30px; line-height: 1.5; }
         
-        .grid { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px 30px; text-align: left; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s, box-shadow 0.4s; position: relative; overflow: hidden; }
-        .card:hover { border-color: var(--accent); transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 40px rgba(255,0,60,0.25); }
+        .grid { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 20px; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px 20px; text-align: left; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
         .card.popular { border-color: var(--accent); animation: neonGlow 4s infinite; }
-        .card.popular::after { content: 'BEST VALUE'; position: absolute; top: 20px; right: -30px; background: var(--accent); color: #fff; font-size: 10px; font-weight: bold; padding: 4px 30px; transform: rotate(45deg); box-shadow: 0 0 15px rgba(255,0,60,0.6); }
-        .card h3 { margin: 0 0 10px; font-size: 22px; }
-        .price { font-size: 40px; font-weight: 900; color: #fff; margin: 20px 0; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
-        .price span { font-size: 14px; color: var(--gray); font-weight: normal; }
-        .features-list { list-style: none; padding: 0; margin: 0 0 30px; color: var(--gray); font-size: 14px; }
-        .features-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-        .features-list li::before { content: '✓'; color: var(--accent); font-weight: bold; text-shadow: 0 0 10px var(--accent); }
+        .card.popular::after { content: 'BEST'; position: absolute; top: 15px; right: -25px; background: var(--accent); color: #fff; font-size: 9px; font-weight: bold; padding: 3px 25px; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255,0,60,0.5); }
+        .card h3 { margin: 0 0 10px; font-size: 20px; }
+        .price { font-size: 32px; font-weight: 900; color: #fff; margin: 15px 0; }
+        .price span { font-size: 13px; color: var(--gray); font-weight: normal; }
+        .features-list { list-style: none; padding: 0; margin: 0 0 25px; color: var(--gray); font-size: 13px; }
+        .features-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .features-list li::before { content: '✓'; color: var(--accent); font-weight: bold; }
         
-        .btn { display: block; width: 100%; background: var(--accent); color: #fff; border: none; padding: 16px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.4s; text-align: center; text-decoration: none; }
-        .btn:hover { filter: brightness(1.2); box-shadow: 0 0 30px rgba(255,0,60,0.8); transform: translateY(-2px); }
+        .btn { display: block; width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; text-align: center; text-decoration: none; }
+        .btn:hover { filter: brightness(1.15); box-shadow: 0 0 20px rgba(255,0,60,0.6); }
         
-        .section { max-width: 800px; margin: 0 auto 80px; padding: 40px; background: var(--card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .section h2 { margin-top: 0; margin-bottom: 30px; font-size: 24px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-        .forum-post { border-bottom: 1px solid var(--border); padding: 15px 0; }
+        .section { max-width: 800px; margin: 0 auto 50px; padding: 25px 20px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .section h2 { margin-top: 0; margin-bottom: 20px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .forum-post { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 14px; word-break: break-word; }
         .forum-post:last-child { border-bottom: none; }
-        .forum-post b { color: var(--accent); text-shadow: 0 0 8px rgba(255,0,60,0.4); }
-        .forum-form { margin-top: 25px; display: flex; flex-direction: column; gap: 15px; }
-        .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 8px; color: #fff; font-size: 14px; }
-        .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 20px rgba(255,0,60,0.3); }
-        .forum-form button { background: var(--accent); border: none; color: #fff; padding: 14px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
-        .forum-form button:hover { filter: brightness(1.2); box-shadow: 0 0 20px rgba(255,0,60,0.6); }
+        .forum-post b { color: var(--accent); }
+        .forum-form { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; }
+        .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; }
+        .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        /* Десктопная адаптация (ПК) */
+        @media (min-width: 768px) {
+            header { padding: 20px 50px; }
+            .logo { font-size: 22px; }
+            .logo-icon { width: 36px; height: 36px; font-size: 22px; }
+            .hero { margin: 90px auto 60px; }
+            .hero h1 { font-size: 56px; }
+            .hero p { font-size: 18px; }
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+            .card { padding: 40px 30px; }
+            .section { padding: 40px; }
+            .section h2 { font-size: 24px; }
+        }
     </style>
 </head>
 <body>
-    <!-- BITLOCKER / ENCRYPTION GATE -->
+    <!-- BITLOCKER GATE (IP-LOCKED) -->
     <div id="bitlockerGate">
         <div class="bit-box">
             <h2>BITLOCKER SECURITY</h2>
-            <p>Enter your access key to decrypt and view the Evelusion platform.</p>
+            <p>Enter your access key. Bound strictly to your current network IP.</p>
             <input type="text" id="bitKey" placeholder="Evls-XXXXXXXXX" autocomplete="off">
             <button class="bit-btn" onclick="checkBitlockKey()">DECRYPT SITE</button>
             <div id="bitMsg" style="margin-top:15px; font-size:13px; font-weight:bold;"></div>
@@ -169,9 +182,28 @@
     </div>
     
     <script>
-        // Проверка Бидлокера (если ключ уже вводили в этой сессии, пропускаем)
-        if (sessionStorage.getItem('bitlocker_unlocked') === 'true') {
-            document.getElementById('bitlockerGate').style.display = 'none';
+        let clientIP = "";
+
+        // Получаем внешний IP пользователя через бесплатное API
+        fetch('https://api.ipify.org?format=json')
+            .then(res => res.json())
+            .then(data => {
+                clientIP = data.ip;
+                checkAccess(clientIP);
+            })
+            .catch(() => {
+                // Запасной вариант, если API недоступно
+                clientIP = "local_ip_fallback";
+                checkAccess(clientIP);
+            });
+
+        function checkAccess(ip) {
+            const ipLockedKeys = JSON.parse(localStorage.getItem('evelusion_ip_keys')) || {};
+            // Если этот IP уже разблокировал сайт ранее
+            if (ipLockedKeys[ip]) {
+                document.getElementById('bitlockerGate').style.display = 'none';
+                initSiteAnimations();
+            }
         }
 
         const validKeys = [
@@ -185,18 +217,22 @@
         function checkBitlockKey() {
             const key = document.getElementById('bitKey').value.trim();
             const msg = document.getElementById('bitMsg');
-            let usedKeys = JSON.parse(localStorage.getItem('evelusion_used_keys')) || [];
+            let globalUsedKeys = JSON.parse(localStorage.getItem('evelusion_used_keys')) || [];
+            let ipLockedKeys = JSON.parse(localStorage.getItem('evelusion_ip_keys')) || {};
 
-            if (usedKeys.includes(key)) {
-                msg.textContent = 'Error: Key already used (Single-use only)!';
+            if (globalUsedKeys.includes(key)) {
+                msg.textContent = 'Error: This key was already activated on another device/IP!';
                 msg.style.color = '#ff003c';
                 return;
             }
 
             if (validKeys.includes(key) || (key.startsWith("Evls-") && key.length === 24)) {
-                usedKeys.push(key);
-                localStorage.setItem('evelusion_used_keys', JSON.stringify(usedKeys));
-                sessionStorage.setItem('bitlocker_unlocked', 'true');
+                // Привязываем ключ к текущему IP
+                globalUsedKeys.push(key);
+                ipLockedKeys[clientIP] = key;
+                
+                localStorage.setItem('evelusion_used_keys', JSON.stringify(globalUsedKeys));
+                localStorage.setItem('evelusion_ip_keys', JSON.stringify(ipLockedKeys));
                 
                 msg.textContent = 'Access granted! Decrypting...';
                 msg.style.color = '#00ff66';
@@ -205,15 +241,7 @@
                     document.getElementById('bitlockerGate').style.opacity = '0';
                     setTimeout(() => {
                         document.getElementById('bitlockerGate').style.display = 'none';
-                        // Запуск вступительной анимации сайта
-                        if (!sessionStorage.getItem('visited')) {
-                            sessionStorage.setItem('visited', 'true');
-                            setTimeout(() => {
-                                document.getElementById('loader').classList.add('fade-out');
-                            }, 1800);
-                        } else {
-                            document.getElementById('loader').style.display = 'none';
-                        }
+                        initSiteAnimations();
                     }, 500);
                 }, 1000);
             } else {
@@ -222,19 +250,17 @@
             }
         }
 
-        window.addEventListener('load', () => {
-            if (sessionStorage.getItem('bitlocker_unlocked') === 'true') {
-                if (!sessionStorage.getItem('visited')) {
-                    sessionStorage.setItem('visited', 'true');
-                    setTimeout(() => {
-                        document.getElementById('loader').classList.add('fade-out');
-                    }, 1800);
-                } else {
-                    document.getElementById('loader').style.display = 'none';
-                }
+        function initSiteAnimations() {
+            if (!sessionStorage.getItem('visited')) {
+                sessionStorage.setItem('visited', 'true');
+                setTimeout(() => {
+                    document.getElementById('loader').classList.add('fade-out');
+                }, 1800);
+            } else {
+                document.getElementById('loader').style.display = 'none';
             }
             loadPosts();
-        });
+        }
 
         function loadPosts() {
             const container = document.getElementById('posts-container');
