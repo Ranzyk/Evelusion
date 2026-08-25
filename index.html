@@ -45,11 +45,18 @@
         select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.3s; }
         select:hover { border-color: var(--accent); }
 
-        .hero { max-width: 1200px; margin: 60px auto 40px; padding: 0 20px; text-align: center; animation: fadeIn 1s ease 0.2s both; }
+        .hero { max-width: 1200px; margin: 40px auto 30px; padding: 0 20px; text-align: center; animation: fadeIn 1s ease 0.2s both; }
+        
+        /* Notice Banner */
+        .notice-banner { max-width: 800px; margin: 0 auto 30px; padding: 25px; background: rgba(255,0,60,0.06); border: 1px solid rgba(255,0,60,0.3); border-radius: 14px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.4); animation: fadeIn 1s ease 0.3s both; }
+        .notice-banner h3 { margin-top: 0; color: var(--accent); font-size: 18px; display: flex; align-items: center; gap: 8px; }
+        .notice-banner p { color: var(--text); font-size: 14px; line-height: 1.6; margin: 10px 0; }
+        .notice-banner .sign { color: var(--gray); font-style: italic; font-size: 13px; margin-top: 15px; display: block; }
+
         .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; animation: pulseGlow 3s infinite; }
         .status::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
         .hero h1 { font-size: 38px; margin: 0 0 15px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(180deg, #fff 30%, #7a7a8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { color: var(--gray); font-size: 15px; max-width: 600px; margin: 0 auto 30px; line-height: 1.5; }
+        .hero p { color: var(--gray); font-size: 15px; max-width: 600px; margin: 0 auto 20px; line-height: 1.5; }
         
         .download-container { max-width: 450px; margin: 0 auto 50px; padding: 0 20px; animation: fadeIn 1s ease 0.4s both; }
         .download-card { background: var(--card); border: 2px solid var(--accent); border-radius: 20px; padding: 40px 30px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(255,0,60,0.15); transition: transform 0.3s, box-shadow 0.3s; }
@@ -85,7 +92,7 @@
             header { padding: 20px 50px; }
             .logo { font-size: 22px; }
             .logo-icon { width: 36px; height: 36px; font-size: 22px; }
-            .hero { margin: 90px auto 60px; }
+            .hero { margin: 60px auto 40px; }
             .hero h1 { font-size: 56px; }
             .hero p { font-size: 18px; }
             .section { padding: 40px; }
@@ -146,6 +153,13 @@
         <h1 data-lang="hero_title">ELITE CS2 SOFTWARE</h1>
         <p data-lang="hero_desc">Experience absolute dominance with our high-performance toolkit. Advanced Aimbot, precise Visuals, and uncompromised security.</p>
     </div>
+
+    <!-- NOTICE BANNER -->
+    <div class="notice-banner">
+        <h3 data-lang="notice_title">⚠️ Attention / Внимание</h3>
+        <p data-lang="notice_text">This website is created for a closed beta test. There are a total of 1000 keys available for beta testers. After the beta test is completed, the website will either be closed or updated. Thank you for your attention.</p>
+        <span class="sign" data-lang="notice_sign">— Evelusion Administration</span>
+    </div>
     
     <div class="download-container" id="download">
         <div class="download-card">
@@ -182,8 +196,6 @@
     
     <script>
         let clientIP = "";
-        
-        // 2 Главных Админ-ключа (Супер-админы с правами редакции сайта)
         const MASTER_ADMIN_KEYS = [
             "Evls-MASTER-ADM-777999-X",
             "Evls-MASTER-ADM-888111-Y"
@@ -192,6 +204,7 @@
         const translations = {
             en: {
                 status: "SYSTEM STATUS: UNDETECTED", hero_title: "ELITE CS2 SOFTWARE", hero_desc: "Experience absolute dominance with our high-performance toolkit.",
+                notice_title: "⚠️ Attention", notice_text: "This website is created for a closed beta test. There are a total of 1000 keys available for beta testers. After the beta test is completed, the website will either be closed or updated. Thank you for your attention.", notice_sign: "— Evelusion Administration",
                 f1: "Bypass VAC & Secure", f2: "Instant Auto-Update", f3: "Config Cloud Storage", btn_dl: "DOWNLOAD LOADER",
                 support_title: "Support & Questions", support_desc: "Have any questions, need config help or found a bug? Join our official Discord community and ask our staff directly!", btn_discord: "JOIN DISCORD CHANNEL",
                 admin_desc: "Generate single-use client access keys instantly:", btn_gen: "Generate New Key",
@@ -200,6 +213,7 @@
             },
             ru: {
                 status: "СТАТУС СИСТЕМЫ: UNDETECTED", hero_title: "ЭЛИТНЫЙ СОФТ ДЛЯ CS2", hero_desc: "Добейтесь абсолютного превосходства с нашим софтом.",
+                notice_title: "⚠️ Внимание", notice_text: "Сайт создан для закрытого бета теста. Всего есть 1000 ключей для бета тестеров. После завершения бета теста сайт будет либо закрыт либо будет обновлен. Спасибо за внимание.", notice_sign: "— Evelusion Administration",
                 f1: "Обход VAC и Защита", f2: "Моментальное автообновление", f3: "Облачное хранилище конфигов", btn_dl: "СКАЧАТЬ ЛОАДЕР",
                 support_title: "Поддержка и Вопросы", support_desc: "Есть вопросы, нужна помощь с конфигами или нашли баг? Заходите в наш официальный Discord-канал и спрашивайте саппортов!", btn_discord: "ПРИСОЕДИНИТСЯ К DISCORD",
                 admin_desc: "Генерация одноразовых ключей доступа:", btn_gen: "Сгенерировать ключ",
@@ -208,6 +222,7 @@
             },
             es: {
                 status: "ESTADO: UNDETECTED", hero_title: "SOFTWARE ELITE CS2", hero_desc: "Experimenta el dominio absoluto con nuestro kit.",
+                notice_title: "⚠️ Atención", notice_text: "Este sitio web fue creado para una prueba beta cerrada. Hay un total de 1000 claves disponibles. Después de la prueba, el sitio se cerrará o actualizará. Gracias.", notice_sign: "— Evelusion Administration",
                 f1: "Bypass VAC y Seguro", f2: "Auto-actualización", f3: "Cloud Configs", btn_dl: "DESCARGAR",
                 support_title: "Soporte y Preguntas", support_desc: "¿Tienes dudas o necesitas ayuda? ¡Únete a nuestro canal de Discord oficial!", btn_discord: "UNIRSE A DISCORD",
                 admin_desc: "Generar claves de acceso:", btn_gen: "Generar Clave",
@@ -216,6 +231,7 @@
             },
             kk: {
                 status: "ЖҮЙЕ КҮЙІ: АНЫҚТАЛҒАН ЖОҚ", hero_title: "ЭЛИТАЛЫҚ CS2 БАҒДАРЛАМАСЫ", hero_desc: "Біздің жоғары өнімді құралдар жиынтығымен абсолютті үстемдікке қол жеткізіңіз.",
+                notice_title: "⚠️ Назар аударыңыз", notice_text: "Бұл сайт жабық бета-тестілеу үшін жасалған. Барлығы 1000 кілт бар. Бета-тест аяқталғаннан кейін сайт жабылады немесе жаңартылады. Назарларыңызға рақмет.", notice_sign: "— Evelusion Administration",
                 f1: "VAC айналып өту және қауіпсіздік", f2: "Лезде автоматты жаңарту", f3: "Конфигурацияларды бұлтты сақтау", btn_dl: "ЛОДЕРДІ ЖҮКТЕП АЛУ",
                 support_title: "Қолдау және сұрақтар", support_desc: "Сұрақтарыңыз бар ма немесе қате таптыңыз ба? Discord арнамызға қосылыңыз!", btn_discord: "DISCORD ҚОСЫЛУ",
                 admin_desc: "Бір реттік кіру кілттерін жасау:", btn_gen: "Жаңа кілт жасау",
@@ -224,6 +240,7 @@
             },
             ko: {
                 status: "시스템 상태: 감지됨 없음", hero_title: "엘리트 CS2 소프트웨어", hero_desc: "최고의 툴킷으로 절대적인 우위를 경험하세요.",
+                notice_title: "⚠️ 주의", notice_text: "이 웹사이트는 비공개 베타 테스트용으로 제작되었습니다. 총 1000개의 키가 제공됩니다. 베타 테스트 종료 후 사이트는 폐쇄되거나 업데이트됩니다. 감사합니다.", notice_sign: "— Evelusion Administration",
                 f1: "VAC 우회 및 보안", f2: "즉시 자동 업데이트", f3: "설정 클라우드 스토리지", btn_dl: "로더 다운로드",
                 support_title: "지원 및 질문", support_desc: "질문이 있거나 설정에 도움이 필요하신가요? 공식 디스코드 채널에 참여하세요!", btn_discord: "디스코드 참여",
                 admin_desc: "일회용 접근 키 생성:", btn_gen: "새 키 생성",
@@ -233,6 +250,7 @@
             ja: {
                 status: "システムステータス: 未検出", hero_title: "エリートCS2ソフトウェア", hero_desc: "究極のツールキットで圧倒的な優位性を体験してください。",
                 f1: "VACバイパス＆セキュリティ", f2: "インスタント自動更新", f3: "設定クラウドストレージ", btn_dl: "ローダーをダウンロード",
+                notice_title: "⚠️ 注意", notice_text: "このウェブサイトはクローズドベータテスト用に作成されています。テスター用に合計1000個のキーが用意されています。テスト終了後、サイトは閉鎖または更新されます。", notice_sign: "— Evelusion Administration",
                 support_title: "サポートと質問", support_desc: "質問がありますか？公式Discordチャンネルに参加してスタッフに直接聞いてください！", btn_discord: "DISCORDに参加",
                 admin_desc: "ワンタイムアクセスキーの生成:", btn_gen: "新しいキーを生成",
                 footer_warn: "一般ユーザー向けではありません", footer_reset: "アクセスキーを変更 (IPリセット)",
@@ -240,6 +258,7 @@
             },
             zh: {
                 status: "系统状态: 未被检测", hero_title: "精英 CS2 软件", hero_desc: "体验我们的高性能工具包带来的绝对统治力。",
+                notice_title: "⚠️ 注意", notice_text: "本网站专为封闭式内测创建。测试人员共有 1000 个密钥。测试结束后，网站将被关闭或更新。谢谢关注。", notice_sign: "— Evelusion Administration",
                 f1: "绕过 VAC 与安全", f2: "即时自动更新", f3: "配置云存储", btn_dl: "下载加载器",
                 support_title: "支持与提问", support_desc: "有任何问题或需要帮助？加入我们的官方 Discord 频道！", btn_discord: "加入 DISCORD",
                 admin_desc: "立即生成一次性客户端访问密钥:", btn_gen: "生成新密钥",
@@ -248,6 +267,7 @@
             },
             pl: {
                 status: "STATUS SYSTEMU: NIEWYKRYTY", hero_title: "ELITARNE OPROGRAMOWANIE CS2", hero_desc: "Poczuj absolutną dominację dzięki naszemu zestawowi.",
+                notice_title: "⚠️ Uwaga", notice_text: "Ta strona została stworzona do zamkniętych testów beta. Dostępnych jest 1000 kluczy. Po zakończeniu testów strona zostanie zamknięta lub zaktualizowana.", notice_sign: "— Evelusion Administration",
                 f1: "Obejście VAC i Bezpieczeństwo", f2: "Natychmiastowa aktualizacja", f3: "Chmura konfiguracji", btn_dl: "POBIERZ LOADER",
                 support_title: "Wsparcie i Pytania", support_desc: "Masz pytania lub znalazłeś błąd? Dołącz do naszego oficjalnego kanału Discord!", btn_discord: "DOŁĄCZ DO DISCORD",
                 admin_desc: "Generuj jednorazowe klucze dostępu:", btn_gen: "Generuj klucz",
@@ -256,6 +276,7 @@
             },
             de: {
                 status: "SYSTEMSTATUS: UNERKANNT", hero_title: "ELITE CS2 SOFTWARE", hero_desc: "Erlebe absolute Dominanz mit unserem High-Performance-Toolkit.",
+                notice_title: "⚠️ Achtung", notice_text: "Diese Website wurde für einen geschlossenen Betatest erstellt. Es stehen insgesamt 1000 Schlüssel zur Verfügung. Nach Abschluss wird die Website entweder geschlossen oder aktualisiert.", notice_sign: "— Evelusion Administration",
                 f1: "VAC-Bypass & Sicher", f2: "Sofortiges Auto-Update", f3: "Config Cloud-Speicher", btn_dl: "LOADER HERUNTERLADEN",
                 support_title: "Support & Fragen", support_desc: "Hast du Fragen oder einen Bug gefunden? Trete unserem offiziellen Discord-Kanal bei!", btn_discord: "DISCORD BEITRETEN",
                 admin_desc: "Einmalige Zugangsschlüssel generieren:", btn_gen: "Schlüssel generieren",
