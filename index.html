@@ -46,6 +46,9 @@
         .social-icons a:hover { color: var(--accent); }
         .social-icons svg { width: 18px; height: 18px; fill: currentColor; }
 
+        select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.3s; }
+        select:hover { border-color: var(--accent); }
+
         .hero { max-width: 1200px; margin: 60px auto 40px; padding: 0 20px; text-align: center; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
         .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; animation: neonGlow 3s infinite; }
         .status::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
@@ -79,12 +82,17 @@
         .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; }
         .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
 
-        /* Admin Panel inside page */
         #adminPanel { display: none; margin-top: 30px; padding: 20px; background: rgba(0,255,204,0.05); border: 1px solid var(--admin-color); border-radius: 10px; }
         #adminPanel h3 { color: var(--admin-color); margin-top: 0; }
         .gen-btn { background: var(--admin-color); color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
         .gen-btn:hover { filter: brightness(1.1); }
         #generatedKeysList { margin-top: 15px; font-family: monospace; font-size: 13px; color: var(--admin-color); word-break: break-all; }
+
+        /* Footer styling */
+        footer { max-width: 800px; margin: 40px auto; text-align: center; padding: 20px; color: var(--gray); font-size: 12px; border-top: 1px solid var(--border); }
+        .footer-warning { color: var(--accent); font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .reset-link { color: var(--gray); background: none; border: none; text-decoration: underline; cursor: pointer; font-size: 12px; padding: 0; margin-top: 10px; }
+        .reset-link:hover { color: #fff; }
 
         @media (min-width: 768px) {
             header { padding: 20px 50px; }
@@ -123,9 +131,19 @@
         </div>
         <div class="nav-right">
             <nav>
-                <a href="#pricing">Download</a>
-                <a href="#forum">Community</a>
+                <a href="#pricing" data-lang="nav_dl">Download</a>
+                <a href="#forum" data-lang="nav_comm">Community</a>
             </nav>
+            <select id="langSwitch" onchange="changeLanguage(this.value)">
+                <option value="en">EN</option>
+                <option value="ru">RU</option>
+                <option value="es">ES</option>
+                <option value="ko">KO</option>
+                <option value="ja">JA</option>
+                <option value="zh">ZH</option>
+                <option value="pl">PL</option>
+                <option value="de">DE</option>
+            </select>
             <div class="social-icons">
                 <a href="https://discord.gg/6CYQKdXERE" target="_blank" title="Discord">
                     <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
@@ -138,9 +156,9 @@
     </header>
     
     <div class="hero">
-        <div class="status">SYSTEM STATUS: UNDETECTED</div>
-        <h1>ELITE CS2 SOFTWARE</h1>
-        <p>Experience absolute dominance with our high-performance toolkit. Advanced Aimbot, precise Visuals, and uncompromised security.</p>
+        <div class="status" data-lang="status">SYSTEM STATUS: UNDETECTED</div>
+        <h1 data-lang="hero_title">ELITE CS2 SOFTWARE</h1>
+        <p data-lang="hero_desc">Experience absolute dominance with our high-performance toolkit. Advanced Aimbot, precise Visuals, and uncompromised security.</p>
     </div>
     
     <div class="grid" id="pricing">
@@ -148,60 +166,142 @@
             <h3>Evelusion Loader v2.4</h3>
             <div class="price">FREE <span>/ download</span></div>
             <ul class="features-list">
-                <li>Bypass VAC & Secure</li>
-                <li>Instant Auto-Update</li>
-                <li>Config Cloud Storage</li>
+                <li data-lang="f1">Bypass VAC & Secure</li>
+                <li data-lang="f2">Instant Auto-Update</li>
+                <li data-lang="f3">Config Cloud Storage</li>
             </ul>
-            <!-- Сюда вставь прямую ссылку на скачивание твоего файла (например, на exe/zip на GitHub или сторонний обменник) -->
-            <a href="https://github.com/your-username/your-repo/raw/main/Evelusion.exe" class="btn" download>DOWNLOAD LOADER</a>
+            <a href="https://github.com/your-username/your-repo/raw/main/Evelusion.exe" class="btn" download data-lang="btn_dl">DOWNLOAD LOADER</a>
         </div>
     </div>
     
     <div class="section" id="forum">
-        <h2>Community & Discussion</h2>
+        <h2 data-lang="forum_title">Community & Discussion</h2>
         <div id="posts-container"></div>
         <form class="forum-form" onsubmit="addPost(event)">
-            <input type="text" id="authorInput" placeholder="Your Name" required>
-            <textarea id="contentInput" placeholder="Type your message..." rows="3" required></textarea>
-            <button type="submit">Post Message</button>
+            <input type="text" id="authorInput" placeholder="Your Name" required data-lang-ph="ph_name">
+            <textarea id="contentInput" placeholder="Type your message..." rows="3" required data-lang-ph="ph_msg"></textarea>
+            <button type="submit" data-lang="btn_post">Post Message</button>
         </form>
 
-        <!-- ADMIN PANEL (Видно только админам) -->
         <div id="adminPanel">
             <h3>👑 ADMIN PANEL</h3>
-            <p style="font-size:13px; color:var(--gray);">Generate single-use client access keys instantly:</p>
-            <button class="gen-btn" onclick="generateKey()">Generate New Key</button>
+            <p style="font-size:13px; color:var(--gray);" data-lang="admin_desc">Generate single-use client access keys instantly:</p>
+            <button class="gen-btn" onclick="generateKey()" data-lang="btn_gen">Generate New Key</button>
             <div id="generatedKeysList"></div>
         </div>
     </div>
+
+    <footer>
+        <div class="footer-warning" data-lang="footer_warn">Не предназначено для обычных пользователей</div>
+        <div>© Evelusion CC. All rights reserved.</div>
+        <button class="reset-link" onclick="resetKey()" data-lang="footer_reset">Сменить ключ доступа (Сбросить IP)</button>
+    </footer>
     
     <script>
         let clientIP = "";
-        
-        // 10 админских ключей жестко вшитых прямо в HTML
         const ADMIN_KEYS = [
-            "Evls-ADM99-xK9pL-Zq7Wv-81mN",
-            "Evls-ADM88-yT2bH-Lm4Xp-33kQ",
-            "Evls-ADM77-wR5jF-Rt9Vc-55dL",
-            "Evls-ADM66-qP1dN-Ks2Xz-77jW",
-            "Evls-ADM55-zL8sM-Jp6Yt-99bV",
-            "Evls-ADM44-vK3gC-Hn1Qw-22xR",
-            "Evls-ADM33-bM7xL-Fx8Zk-44cP",
-            "Evls-ADM22-nX4vP-Dc5Jm-66sT",
-            "Evls-ADM11-cH9zW-Sb3Yv-88fG",
-            "Evls-ADM00-jP2kQ-Vx7Nm-11dL"
+            "Evls-ADM99-xK9pL-Zq7Wv-81mN", "Evls-ADM88-yT2bH-Lm4Xp-33kQ",
+            "Evls-ADM77-wR5jF-Rt9Vc-55dL", "Evls-ADM66-qP1dN-Ks2Xz-77jW",
+            "Evls-ADM55-zL8sM-Jp6Yt-99bV", "Evls-ADM44-vK3gC-Hn1Qw-22xR",
+            "Evls-ADM33-bM7xL-Fx8Zk-44cP", "Evls-ADM22-nX4vP-Dc5Jm-66sT",
+            "Evls-ADM11-cH9zW-Sb3Yv-88fG", "Evls-ADM00-jP2kQ-Vx7Nm-11dL"
         ];
 
-        fetch('https://api.ipify.org?format=json')
-            .then(res => res.json())
-            .then(data => {
-                clientIP = data.ip;
-                checkAccess(clientIP);
-            })
-            .catch(() => {
-                clientIP = "fallback_ip";
-                checkAccess(clientIP);
+        const translations = {
+            en: {
+                status: "SYSTEM STATUS: UNDETECTED", hero_title: "ELITE CS2 SOFTWARE", hero_desc: "Experience absolute dominance with our high-performance toolkit.",
+                f1: "Bypass VAC & Secure", f2: "Instant Auto-Update", f3: "Config Cloud Storage", btn_dl: "DOWNLOAD LOADER",
+                forum_title: "Community & Discussion", ph_name: "Your Name", ph_msg: "Type your message...", btn_post: "Post Message",
+                admin_desc: "Generate single-use client access keys instantly:", btn_gen: "Generate New Key",
+                footer_warn: "Not intended for regular users", footer_reset: "Change Access Key (Reset IP)",
+                nav_dl: "Download", nav_comm: "Community"
+            },
+            ru: {
+                status: "СТАТУС СИСТЕМЫ: UNDETECTED", hero_title: "ЭЛИТНЫЙ СОФТ ДЛЯ CS2", hero_desc: "Добейтесь абсолютного превосходства с нашим софтом.",
+                f1: "Обход VAC и Защита", f2: "Моментальное автообновление", f3: "Облачное хранилище конфигов", btn_dl: "СКАЧАТЬ ЛОАДЕР",
+                forum_title: "Форум сообщества", ph_name: "Ваше имя", ph_msg: "Введите сообщение...", btn_post: "Отправить",
+                admin_desc: "Генерация одноразовых ключей доступа:", btn_gen: "Сгенерировать ключ",
+                footer_warn: "Не предназначено для обычных пользователей", footer_reset: "Сменить ключ доступа (Сбросить IP)",
+                nav_dl: "Скачать", nav_comm: "Сообщество"
+            },
+            es: {
+                status: "ESTADO: UNDETECTED", hero_title: "SOFTWARE ELITE CS2", hero_desc: "Experimenta el dominio absoluto con nuestro kit.",
+                f1: "Bypass VAC y Seguro", f2: "Auto-actualización", f3: "Cloud Configs", btn_dl: "DESCARGAR",
+                forum_title: "Comunidad", ph_name: "Tu Nombre", ph_msg: "Escribe tu mensaje...", btn_post: "Enviar",
+                admin_desc: "Generar claves de acceso:", btn_gen: "Generar Clave",
+                footer_warn: "No apto para usuarios comunes", footer_reset: "Cambiar Clave (Restablecer IP)",
+                nav_dl: "Descargar", nav_comm: "Comunidad"
+            },
+            ko: {
+                status: "시스템 상태: 감지됨 없음", hero_title: "엘리트 CS2 소프트웨어", hero_desc: "최고의 툴킷으로 절대적인 우위를 경험하세요.",
+                f1: "VAC 우회 및 보안", f2: "즉시 자동 업데이트", f3: "설정 클라우드 스토리지", btn_dl: "로더 다운로드",
+                forum_title: "커뮤니티 및 토론", ph_name: "이름", ph_msg: "메시지 입력...", btn_post: "게시",
+                admin_desc: "일회용 접근 키 생성:", btn_gen: "새 키 생성",
+                footer_warn: "일반 사용자용이 아님", footer_reset: "액세스 키 변경 (IP 재설정)",
+                nav_dl: "다운로드", nav_comm: "커뮤니티"
+            },
+            ja: {
+                status: "システムステータス: 未検出", hero_title: "エリートCS2ソフトウェア", hero_desc: "究極のツールキットで圧倒的な優位性を体験してください。",
+                f1: "VACバイパス＆セキュリティ", f2: "インスタント自動更新", f3: "設定クラウドストレージ", btn_dl: "ローダーをダウンロード",
+                forum_title: "コミュニティとディスカッション", ph_name: "あなたの名前", ph_msg: "メッセージを入力...", btn_post: "投稿",
+                admin_desc: "ワンタイムアクセスキーの生成:", btn_gen: "新しいキーを生成",
+                footer_warn: "一般ユーザー向けではありません", footer_reset: "アクセスキーを変更 (IPリセット)",
+                nav_dl: "ダウンロード", nav_comm: "コミュニティ"
+            },
+            zh: {
+                status: "系统状态: 未被检测", hero_title: "精英 CS2 软件", hero_desc: "体验我们的高性能工具包带来的绝对统治力。",
+                f1: "绕过 VAC 与安全", f2: "即时自动更新", f3: "配置云存储", btn_dl: "下载加载器",
+                forum_title: "社区与讨论", ph_name: "你的名字", ph_msg: "输入你的消息...", btn_post: "发布",
+                admin_desc: "立即生成一次性客户端访问密钥:", btn_gen: "生成新密钥",
+                footer_warn: "不适合普通用户", footer_reset: "更改访问密钥 (重置 IP)",
+                nav_dl: "下载", nav_comm: "社区"
+            },
+            pl: {
+                status: "STATUS SYSTEMU: NIEWYKRYTY", hero_title: "ELITARNE OPROGRAMOWANIE CS2", hero_desc: "Poczuj absolutną dominację dzięki naszemu zestawowi.",
+                f1: "Obejście VAC i Bezpieczeństwo", f2: "Natychmiastowa aktualizacja", f3: "Chmura konfiguracji", btn_dl: "POBIERZ LOADER",
+                forum_title: "Społeczność i Dyskusja", ph_name: "Twoje Imię", ph_msg: "Wpisz wiadomość...", btn_post: "Wyślij",
+                admin_desc: "Generuj jednorazowe klucze dostępu:", btn_gen: "Generuj klucz",
+                footer_warn: "Nieprzeznaczone dla zwykłych użytkowników", footer_reset: "Zmień klucz (Resetuj IP)",
+                nav_dl: "Pobierz", nav_comm: "Społeczność"
+            },
+            de: {
+                status: "SYSTEMSTATUS: UNERKANNT", hero_title: "ELITE CS2 SOFTWARE", hero_desc: "Erlebe absolute Dominanz mit unserem High-Performance-Toolkit.",
+                f1: "VAC-Bypass & Sicher", f2: "Sofortiges Auto-Update", f3: "Config Cloud-Speicher", btn_dl: "LOADER HERUNTERLADEN",
+                forum_title: "Community & Diskussion", ph_name: "Dein Name", ph_msg: "Nachricht eingeben...", btn_post: "Absenden",
+                admin_desc: "Einmalige Zugangsschlüssel generieren:", btn_gen: "Schlüssel generieren",
+                footer_warn: "Nicht für normale Benutzer bestimmt", footer_reset: "Zugangsschlüssel ändern (IP zurücksetzen)",
+                nav_dl: "Herunterladen", nav_comm: "Community"
+            }
+        };
+
+        function changeLanguage(lang) {
+            localStorage.setItem('evelusion_lang', lang);
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
             });
+            document.querySelectorAll('[data-lang-ph]').forEach(el => {
+                const key = el.getAttribute('data-lang-ph');
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+        }
+
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('evelusion_lang') || 'en';
+            document.getElementById('langSwitch').value = savedLang;
+            changeLanguage(savedLang);
+
+            fetch('https://api.ipify.org?format=json')
+                .then(res => res.json())
+                .then(data => {
+                    clientIP = data.ip;
+                    checkAccess(clientIP);
+                })
+                .catch(() => {
+                    clientIP = "fallback_ip";
+                    checkAccess(clientIP);
+                });
+        });
 
         function checkAccess(ip) {
             let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
@@ -219,7 +319,6 @@
             let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
             let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
 
-            // Проверка админ-ключей
             if (ADMIN_KEYS.includes(key)) {
                 activeIPs[clientIP] = true;
                 admins[clientIP] = true;
@@ -231,7 +330,6 @@
                 return;
             }
 
-            // Проверка сгенерированных админом ключей
             let keyObj = customKeys.find(k => k.code === key);
             if (keyObj) {
                 if (keyObj.used) {
@@ -251,14 +349,18 @@
                 return;
             }
 
-            // Обычная проверка
             if (globalUsedKeys.includes(key)) {
-                msg.textContent = 'Error: Key already used on another device!';
+                msg.textContent = 'Error: This key was already used on another IP device!';
                 msg.style.color = '#ff003c';
                 return;
             }
 
-            if (key.startsWith("Evls-") && key.length === 24) {
+            const validKeys = [
+                "Evls-YhUebGRbNbzLCMpLgfLZ", "Evls-CnOWcQdfrRbSriytOaiA", "Evls-JYsJzEpXjqZTeBwbIhYe", "Evls-EMzPIvPPcPVjjrqkVgQY",
+                "Evls-CrCzrdNxhMgpIQOrOxap", "Evls-xGvqCfLfPSUINBByjChy", "Evls-xuBDEENLlgGmvlvdSuTg", "Evls-LIltJXdccgLxdWNZykko"
+            ];
+
+            if (validKeys.includes(key) || (key.startsWith("Evls-") && key.length === 24)) {
                 globalUsedKeys.push(key);
                 activeIPs[clientIP] = true;
 
@@ -295,6 +397,13 @@
             }
             loadPosts();
             checkAdminPanel();
+        }
+
+        function resetKey() {
+            let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
+            delete activeIPs[clientIP];
+            localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
+            location.reload();
         }
 
         function checkAdminPanel() {
