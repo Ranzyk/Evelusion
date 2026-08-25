@@ -10,7 +10,6 @@
         * { box-sizing: border-box; }
         body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
 
-        /* BITHIDER / BITLOCKER FULLSCREEN GATE */
         #bitlockerGate { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050507; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; padding: 20px; }
         .bit-box { background: var(--card); border: 2px solid var(--accent); padding: 40px 30px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 0 50px rgba(255,0,60,0.3); }
         .bit-box h2 { margin-top: 0; color: #fff; font-size: 22px; letter-spacing: 2px; }
@@ -77,7 +76,6 @@
         .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; }
         .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
 
-        /* Десктопная адаптация (ПК) */
         @media (min-width: 768px) {
             header { padding: 20px 50px; }
             .logo { font-size: 22px; }
@@ -93,11 +91,10 @@
     </style>
 </head>
 <body>
-    <!-- BITLOCKER GATE (IP-LOCKED) -->
     <div id="bitlockerGate">
         <div class="bit-box">
             <h2>BITLOCKER SECURITY</h2>
-            <p>Enter your access key. Bound strictly to your current network IP.</p>
+            <p>Enter your access key. Locked strictly to your current IP.</p>
             <input type="text" id="bitKey" placeholder="Evls-XXXXXXXXX" autocomplete="off">
             <button class="bit-btn" onclick="checkBitlockKey()">DECRYPT SITE</button>
             <div id="bitMsg" style="margin-top:15px; font-size:13px; font-weight:bold;"></div>
@@ -183,8 +180,8 @@
     
     <script>
         let clientIP = "";
+        const ADMIN_KEY = "Evls-ADMIN-MASTER-KEY-999"; // Твой вечный админ-ключ (безлимитный по ИП)
 
-        // Получаем внешний IP пользователя через бесплатное API
         fetch('https://api.ipify.org?format=json')
             .then(res => res.json())
             .then(data => {
@@ -192,15 +189,13 @@
                 checkAccess(clientIP);
             })
             .catch(() => {
-                // Запасной вариант, если API недоступно
-                clientIP = "local_ip_fallback";
+                clientIP = "fallback_ip";
                 checkAccess(clientIP);
             });
 
         function checkAccess(ip) {
-            const ipLockedKeys = JSON.parse(localStorage.getItem('evelusion_ip_keys')) || {};
-            // Если этот IP уже разблокировал сайт ранее
-            if (ipLockedKeys[ip]) {
+            let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
+            if (activeIPs[ip]) {
                 document.getElementById('bitlockerGate').style.display = 'none';
                 initSiteAnimations();
             }
@@ -217,37 +212,51 @@
         function checkBitlockKey() {
             const key = document.getElementById('bitKey').value.trim();
             const msg = document.getElementById('bitMsg');
-            let globalUsedKeys = JSON.parse(localStorage.getItem('evelusion_used_keys')) || [];
-            let ipLockedKeys = JSON.parse(localStorage.getItem('evelusion_ip_keys')) || {};
+            let globalUsedKeys = JSON.parse(localStorage.getItem('evelusion_global_used_keys')) || [];
+            let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
 
+            // Проверка Админ-ключа
+            if (key === ADMIN_KEY) {
+                activeIPs[clientIP] = true;
+                localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
+                msg.textContent = 'ADMIN ACCESS GRANTED!';
+                msg.style.color = '#00ff66';
+                unlockSite();
+                return;
+            }
+
+            // Проверка, использовался ли ключ ранее НА ЛЮБОМ ДРУГОМ IP
             if (globalUsedKeys.includes(key)) {
-                msg.textContent = 'Error: This key was already activated on another device/IP!';
+                msg.textContent = 'Error: This key was already used on another IP device!';
                 msg.style.color = '#ff003c';
                 return;
             }
 
             if (validKeys.includes(key) || (key.startsWith("Evls-") && key.length === 24)) {
-                // Привязываем ключ к текущему IP
+                // Блокируем ключ глобально + привязываем к текущему IP
                 globalUsedKeys.push(key);
-                ipLockedKeys[clientIP] = key;
-                
-                localStorage.setItem('evelusion_used_keys', JSON.stringify(globalUsedKeys));
-                localStorage.setItem('evelusion_ip_keys', JSON.stringify(ipLockedKeys));
+                activeIPs[clientIP] = true;
+
+                localStorage.setItem('evelusion_global_used_keys', JSON.stringify(globalUsedKeys));
+                localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
                 
                 msg.textContent = 'Access granted! Decrypting...';
                 msg.style.color = '#00ff66';
-                
-                setTimeout(() => {
-                    document.getElementById('bitlockerGate').style.opacity = '0';
-                    setTimeout(() => {
-                        document.getElementById('bitlockerGate').style.display = 'none';
-                        initSiteAnimations();
-                    }, 500);
-                }, 1000);
+                unlockSite();
             } else {
                 msg.textContent = 'Invalid access key!';
                 msg.style.color = '#ff003c';
             }
+        }
+
+        function unlockSite() {
+            setTimeout(() => {
+                document.getElementById('bitlockerGate').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('bitlockerGate').style.display = 'none';
+                    initSiteAnimations();
+                }, 500);
+            }, 1000);
         }
 
         function initSiteAnimations() {
