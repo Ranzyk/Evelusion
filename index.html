@@ -431,4 +431,61 @@
 
         function renderKeysList() {
             let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
-            const list = document.getElementById('generatedKeysLis
+            const list = document.getElementById('generatedKeysList');
+            list.innerHTML = customKeys.map(k => `<div>${k.code} — [${k.used ? 'USED' : 'ACTIVE'}]</div>`).join('');
+        }
+
+        // Автосинхронизация сообщений форума для ВСЕХ через localStorage события + интервал
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'evelusion_posts') {
+                loadPosts();
+            }
+        });
+
+        setInterval(loadPosts, 1000);
+
+        function loadPosts() {
+            const container = document.getElementById('posts-container');
+            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [
+                {author: 'System', content: 'Welcome to Evelusion community!', isAdmin: true}
+            ];
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            
+            container.innerHTML = posts.map((p, index) => {
+                let badge = p.isAdmin ? '<span class="admin-badge">ADMIN</span>' : '';
+                let postClass = p.isAdmin ? 'forum-post admin-post' : 'forum-post';
+                let deleteBtn = admins[clientIP] ? `<button class="delete-btn" onclick="deletePost(${index})">[Delete]</button>` : '';
+                return `<div class="${postClass}"><div><b>${escapeHtml(p.author)}</b>${badge}: ${escapeHtml(p.content)}</div>${deleteBtn}</div>`;
+            }).join('');
+        }
+
+        function addPost(e) {
+            e.preventDefault();
+            const author = document.getElementById('authorInput').value;
+            const content = document.getElementById('contentInput').value;
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            const isAdmin = admins[clientIP] ? true : false;
+
+            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
+            posts.push({author, content, isAdmin});
+            localStorage.setItem('evelusion_posts', JSON.stringify(posts));
+            document.getElementById('authorInput').value = '';
+            document.getElementById('contentInput').value = '';
+            loadPosts();
+        }
+
+        function deletePost(index) {
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            if (!admins[clientIP]) return;
+            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
+            posts.splice(index, 1);
+            localStorage.setItem('evelusion_posts', JSON.stringify(posts));
+            loadPosts();
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+</body>
+</html>
