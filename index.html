@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EVELUSION // CS2 Elite Software</title>
     <style>
-        :root { --bg: #070709; --card: #111116; --accent: #ff003c; --text: #ffffff; --gray: #7a7a8c; --border: #22222d; }
+        :root { --bg: #070709; --card: #111116; --accent: #ff003c; --admin-color: #00ffcc; --text: #ffffff; --gray: #7a7a8c; --border: #22222d; }
         * { box-sizing: border-box; }
         body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
 
@@ -68,9 +68,12 @@
         
         .section { max-width: 800px; margin: 0 auto 50px; padding: 25px 20px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
         .section h2 { margin-top: 0; margin-bottom: 20px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .forum-post { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 14px; word-break: break-word; }
-        .forum-post:last-child { border-bottom: none; }
+        .forum-post { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 14px; word-break: break-word; display: flex; justify-content: space-between; align-items: center; }
         .forum-post b { color: var(--accent); }
+        .forum-post.admin-post b { color: var(--admin-color); text-shadow: 0 0 10px rgba(0,255,204,0.4); }
+        .admin-badge { background: rgba(0,255,204,0.15); color: var(--admin-color); border: 1px solid var(--admin-color); font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 8px; }
+        .delete-btn { background: none; border: none; color: #ff003c; cursor: pointer; font-size: 12px; }
+
         .forum-form { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
         .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; }
         .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; }
@@ -180,7 +183,20 @@
     
     <script>
         let clientIP = "";
-        const ADMIN_KEY = "Evls-ADMIN-MASTER-KEY-999"; // Твой вечный админ-ключ (безлимитный по ИП)
+        
+        // 10 админских мастер-ключей (сложных)
+        const ADMIN_KEYS = [
+            "Evls-ADM99-xK9pL-Zq7Wv-81mN",
+            "Evls-ADM88-yT2bH-Lm4Xp-33kQ",
+            "Evls-ADM77-wR5jF-Rt9Vc-55dL",
+            "Evls-ADM66-qP1dN-Ks2Xz-77jW",
+            "Evls-ADM55-zL8sM-Jp6Yt-99bV",
+            "Evls-ADM44-vK3gC-Hn1Qw-22xR",
+            "Evls-ADM33-bM7xL-Fx8Zk-44cP",
+            "Evls-ADM22-nX4vP-Dc5Jm-66sT",
+            "Evls-ADM11-cH9zW-Sb3Yv-88fG",
+            "Evls-ADM00-jP2kQ-Vx7Nm-11dL"
+        ];
 
         fetch('https://api.ipify.org?format=json')
             .then(res => res.json())
@@ -214,18 +230,20 @@
             const msg = document.getElementById('bitMsg');
             let globalUsedKeys = JSON.parse(localStorage.getItem('evelusion_global_used_keys')) || [];
             let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
 
-            // Проверка Админ-ключа
-            if (key === ADMIN_KEY) {
+            // Проверка Админ-ключей (безлимитные для разных IP)
+            if (ADMIN_KEYS.includes(key)) {
                 activeIPs[clientIP] = true;
+                admins[clientIP] = true;
                 localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
+                localStorage.setItem('evelusion_admins', JSON.stringify(admins));
                 msg.textContent = 'ADMIN ACCESS GRANTED!';
-                msg.style.color = '#00ff66';
+                msg.style.color = '#00ffcc';
                 unlockSite();
                 return;
             }
 
-            // Проверка, использовался ли ключ ранее НА ЛЮБОМ ДРУГОМ IP
             if (globalUsedKeys.includes(key)) {
                 msg.textContent = 'Error: This key was already used on another IP device!';
                 msg.style.color = '#ff003c';
@@ -233,7 +251,6 @@
             }
 
             if (validKeys.includes(key) || (key.startsWith("Evls-") && key.length === 24)) {
-                // Блокируем ключ глобально + привязываем к текущему IP
                 globalUsedKeys.push(key);
                 activeIPs[clientIP] = true;
 
@@ -274,20 +291,42 @@
         function loadPosts() {
             const container = document.getElementById('posts-container');
             const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [
-                {author: 'System', content: 'Welcome to Evelusion community!'}
+                {id: 1, author: 'System', content: 'Welcome to Evelusion community!', isAdmin: true}
             ];
-            container.innerHTML = posts.map(p => `<div class="forum-post"><b>${escapeHtml(p.author)}</b>: ${escapeHtml(p.content)}</div>`).join('');
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            
+            container.innerHTML = posts.map((p, index) => {
+                let badge = p.isAdmin ? '<span class="admin-badge">ADMIN</span>' : '';
+                let postClass = p.isAdmin ? 'forum-post admin-post' : 'forum-post';
+                let deleteBtn = admins[clientIP] ? `<button class="delete-btn" onclick="deletePost(${index})">[Delete]</button>` : '';
+                return `<div class="${postClass}"><div><b>${escapeHtml(p.author)}</b>${badge}: ${escapeHtml(p.content)}</div>${deleteBtn}</div>`;
+            }).join('');
         }
 
         function addPost(e) {
             e.preventDefault();
             const author = document.getElementById('authorInput').value;
             const content = document.getElementById('contentInput').value;
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            const isAdmin = admins[clientIP] ? true : false;
+
             const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
-            posts.push({author, content});
+            posts.push({author, content, isAdmin});
             localStorage.setItem('evelusion_posts', JSON.stringify(posts));
             document.getElementById('authorInput').value = '';
             document.getElementById('contentInput').value = '';
+            loadPosts();
+        }
+
+        function deletePost(index) {
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            if (!admins[clientIP]) {
+                alert("Access denied!");
+                return;
+            }
+            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
+            posts.splice(index, 1);
+            localStorage.setItem('evelusion_posts', JSON.stringify(posts));
             loadPosts();
         }
 
