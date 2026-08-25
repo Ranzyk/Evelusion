@@ -10,89 +10,89 @@
         * { box-sizing: border-box; }
         body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
 
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } 50% { box-shadow: 0 0 40px rgba(255,0,60,0.6); } 100% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } }
+        @keyframes floatAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
         #bitlockerGate { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #050507; z-index: 99999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease; padding: 20px; }
-        .bit-box { background: var(--card); border: 2px solid var(--accent); padding: 40px 30px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 0 50px rgba(255,0,60,0.3); }
+        .bit-box { background: var(--card); border: 2px solid var(--accent); padding: 40px 30px; border-radius: 20px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 0 50px rgba(255,0,60,0.3); animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
         .bit-box h2 { margin-top: 0; color: #fff; font-size: 22px; letter-spacing: 2px; }
         .bit-box p { color: var(--gray); font-size: 13px; margin-bottom: 25px; }
-        .bit-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 8px; color: #fff; font-size: 15px; margin-bottom: 20px; text-align: center; letter-spacing: 1px; }
-        .bit-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 15px rgba(255,0,60,0.3); }
+        .bit-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 8px; color: #fff; font-size: 15px; margin-bottom: 20px; text-align: center; letter-spacing: 1px; transition: 0.3s; }
+        .bit-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 20px rgba(255,0,60,0.4); }
         .bit-btn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-        .bit-btn:hover { filter: brightness(1.2); box-shadow: 0 0 25px rgba(255,0,60,0.6); }
+        .bit-btn:hover { filter: brightness(1.2); box-shadow: 0 0 25px rgba(255,0,60,0.6); transform: translateY(-2px); }
 
         #loader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 9998; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease, visibility 0.8s ease; }
-        .intro-logo { width: 140px; height: 140px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 30px; display: flex; justify-content: center; align-items: center; font-size: 90px; font-weight: 900; color: #fff; box-shadow: 0 0 60px rgba(255,0,60,0.8); animation: introPulse 1.5s infinite alternate, floatLogo 2s ease-in-out infinite; border: 2px solid rgba(255,255,255,0.1); }
-        .intro-title { margin-top: 25px; font-size: 30px; font-weight: 900; letter-spacing: 8px; color: #fff; text-shadow: 0 0 25px rgba(255,0,60,1); opacity: 0; animation: textFadeIn 1s ease 0.3s forwards; }
-        
-        @keyframes introPulse { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.06); filter: brightness(1.25); } }
-        @keyframes floatLogo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        @keyframes textFadeIn { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(15px); } }
+        .intro-logo { width: 140px; height: 140px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 30px; display: flex; justify-content: center; align-items: center; font-size: 90px; font-weight: 900; color: #fff; box-shadow: 0 0 60px rgba(255,0,60,0.8); animation: pulseGlow 1.5s infinite alternate, floatAnim 2s ease-in-out infinite; border: 2px solid rgba(255,255,255,0.1); }
+        .intro-title { margin-top: 25px; font-size: 30px; font-weight: 900; letter-spacing: 8px; color: #fff; text-shadow: 0 0 25px rgba(255,0,60,1); opacity: 0; animation: fadeIn 1s ease 0.3s forwards; }
         .fade-out { opacity: 0; visibility: hidden; }
 
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-        @keyframes neonGlow { 0% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } 50% { box-shadow: 0 0 40px rgba(255,0,60,0.6); } 100% { box-shadow: 0 0 15px rgba(255,0,60,0.2); } }
-
-        header { background: rgba(7, 7, 9, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; animation: slideDown 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        header { background: rgba(7, 7, 9, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; animation: fadeIn 0.8s ease; }
         .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; letter-spacing: 2px; color: var(--accent); text-shadow: 0 0 15px rgba(255,0,60,0.6); }
-        .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: 900; color: #fff; box-shadow: 0 0 10px rgba(255,0,60,0.6); }
+        .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, #ff003c, #8b0000); border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: 900; color: #fff; box-shadow: 0 0 10px rgba(255,0,60,0.6); animation: floatAnim 3s ease-in-out infinite; }
         
         .nav-right { display: flex; align-items: center; gap: 15px; }
         nav { display: flex; align-items: center; gap: 15px; }
         nav a { color: var(--gray); text-decoration: none; font-weight: 600; font-size: 13px; transition: 0.3s; }
-        nav a:hover { color: var(--accent); }
+        nav a:hover { color: var(--accent); text-shadow: 0 0 10px rgba(255,0,60,0.5); }
         
         .social-icons { display: flex; gap: 10px; align-items: center; }
         .social-icons a { color: var(--gray); transition: 0.3s; display: flex; align-items: center; }
-        .social-icons a:hover { color: var(--accent); }
+        .social-icons a:hover { color: var(--accent); transform: scale(1.1); }
         .social-icons svg { width: 18px; height: 18px; fill: currentColor; }
 
         select { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.3s; }
         select:hover { border-color: var(--accent); }
 
-        .hero { max-width: 1200px; margin: 60px auto 40px; padding: 0 20px; text-align: center; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
-        .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; animation: neonGlow 3s infinite; }
+        .hero { max-width: 1200px; margin: 60px auto 40px; padding: 0 20px; text-align: center; animation: fadeIn 1s ease 0.2s both; }
+        .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(255,0,60,0.1); color: var(--accent); border: 1px solid rgba(255,0,60,0.4); border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; animation: pulseGlow 3s infinite; }
         .status::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
         .hero h1 { font-size: 38px; margin: 0 0 15px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(180deg, #fff 30%, #7a7a8c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero p { color: var(--gray); font-size: 15px; max-width: 600px; margin: 0 auto 30px; line-height: 1.5; }
         
-        .grid { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 20px; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px 20px; text-align: left; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
-        .card.popular { border-color: var(--accent); animation: neonGlow 4s infinite; }
-        .card.popular::after { content: 'FREE'; position: absolute; top: 15px; right: -25px; background: var(--accent); color: #fff; font-size: 9px; font-weight: bold; padding: 3px 25px; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255,0,60,0.5); }
-        .card h3 { margin: 0 0 10px; font-size: 20px; }
-        .price { font-size: 32px; font-weight: 900; color: #fff; margin: 15px 0; }
-        .price span { font-size: 13px; color: var(--gray); font-weight: normal; }
-        .features-list { list-style: none; padding: 0; margin: 0 0 25px; color: var(--gray); font-size: 13px; }
-        .features-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-        .features-list li::before { content: '✓'; color: var(--accent); font-weight: bold; }
+        /* Ровная и красивая карточка скачивания */
+        .download-container { max-width: 450px; margin: 0 auto 50px; padding: 0 20px; animation: fadeIn 1s ease 0.4s both; }
+        .download-card { background: var(--card); border: 2px solid var(--accent); border-radius: 20px; padding: 40px 30px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(255,0,60,0.15); transition: transform 0.3s, box-shadow 0.3s; }
+        .download-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(255,0,60,0.3); }
+        .download-card::after { content: 'FREE'; position: absolute; top: 18px; right: -30px; background: var(--accent); color: #fff; font-size: 10px; font-weight: bold; padding: 4px 35px; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255,0,60,0.5); }
+        .download-card h3 { margin: 0 0 10px; font-size: 24px; font-weight: 800; }
+        .download-card .price { font-size: 38px; font-weight: 900; color: #fff; margin: 15px 0 25px; }
+        .download-card .price span { font-size: 14px; color: var(--gray); font-weight: normal; }
+        .features-list { list-style: none; padding: 0; margin: 0 0 30px; color: var(--gray); font-size: 14px; text-align: left; }
+        .features-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .features-list li::before { content: '✓'; color: var(--accent); font-weight: bold; text-shadow: 0 0 8px var(--accent); }
         
-        .btn { display: block; width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; text-align: center; text-decoration: none; }
-        .btn:hover { filter: brightness(1.15); box-shadow: 0 0 20px rgba(255,0,60,0.6); }
+        .btn { display: block; width: 100%; background: var(--accent); color: #fff; border: none; padding: 16px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: all 0.3s; text-align: center; text-decoration: none; box-shadow: 0 0 20px rgba(255,0,60,0.4); }
+        .btn:hover { filter: brightness(1.2); box-shadow: 0 0 30px rgba(255,0,60,0.8); transform: scale(1.02); }
+        .btn:active { transform: scale(0.98); }
         
-        .section { max-width: 800px; margin: 0 auto 50px; padding: 25px 20px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .section { max-width: 800px; margin: 0 auto 50px; padding: 25px 20px; background: var(--card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: fadeIn 1s ease 0.6s both; }
         .section h2 { margin-top: 0; margin-bottom: 20px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .forum-post { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 14px; word-break: break-word; display: flex; justify-content: space-between; align-items: center; }
+        .forum-post { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 14px; word-break: break-word; display: flex; justify-content: space-between; align-items: center; animation: fadeIn 0.4s ease; }
         .forum-post b { color: var(--accent); }
         .forum-post.admin-post b { color: var(--admin-color); text-shadow: 0 0 10px rgba(0,255,204,0.4); }
         .admin-badge { background: rgba(0,255,204,0.15); color: var(--admin-color); border: 1px solid var(--admin-color); font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 8px; }
-        .delete-btn { background: none; border: none; color: #ff003c; cursor: pointer; font-size: 12px; }
+        .delete-btn { background: none; border: none; color: #ff003c; cursor: pointer; font-size: 12px; transition: 0.2s; }
+        .delete-btn:hover { color: #fff; }
 
         .forum-form { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
-        .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; }
-        .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; }
-        .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; transition: 0.3s; }
+        .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 15px rgba(255,0,60,0.2); }
+        .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .forum-form button:hover { filter: brightness(1.2); box-shadow: 0 0 20px rgba(255,0,60,0.5); }
 
         #adminPanel { display: none; margin-top: 30px; padding: 20px; background: rgba(0,255,204,0.05); border: 1px solid var(--admin-color); border-radius: 10px; }
         #adminPanel h3 { color: var(--admin-color); margin-top: 0; }
-        .gen-btn { background: var(--admin-color); color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
-        .gen-btn:hover { filter: brightness(1.1); }
+        .gen-btn { background: var(--admin-color); color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .gen-btn:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(0,255,204,0.5); }
         #generatedKeysList { margin-top: 15px; font-family: monospace; font-size: 13px; color: var(--admin-color); word-break: break-all; }
 
-        /* Footer styling */
+        /* Footer */
         footer { max-width: 800px; margin: 40px auto; text-align: center; padding: 20px; color: var(--gray); font-size: 12px; border-top: 1px solid var(--border); }
-        .footer-warning { color: var(--accent); font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-        .reset-link { color: var(--gray); background: none; border: none; text-decoration: underline; cursor: pointer; font-size: 12px; padding: 0; margin-top: 10px; }
-        .reset-link:hover { color: #fff; }
+        .footer-warning { color: var(--accent); font-weight: bold; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .reset-link { color: #fff; background: rgba(255,0,60,0.15); border: 1px solid rgba(255,0,60,0.4); border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; padding: 8px 16px; margin-top: 15px; transition: 0.3s; display: inline-block; }
+        .reset-link:hover { background: var(--accent); box-shadow: 0 0 15px rgba(255,0,60,0.6); transform: translateY(-2px); }
 
         @media (min-width: 768px) {
             header { padding: 20px 50px; }
@@ -101,8 +101,6 @@
             .hero { margin: 90px auto 60px; }
             .hero h1 { font-size: 56px; }
             .hero p { font-size: 18px; }
-            .grid { grid-template-columns: repeat(3, 1fr); gap: 30px; }
-            .card { padding: 40px 30px; }
             .section { padding: 40px; }
             .section h2 { font-size: 24px; }
         }
@@ -131,7 +129,7 @@
         </div>
         <div class="nav-right">
             <nav>
-                <a href="#pricing" data-lang="nav_dl">Download</a>
+                <a href="#download" data-lang="nav_dl">Download</a>
                 <a href="#forum" data-lang="nav_comm">Community</a>
             </nav>
             <select id="langSwitch" onchange="changeLanguage(this.value)">
@@ -156,21 +154,22 @@
     </header>
     
     <div class="hero">
-        <div class="status" data-lang="status">SYSTEM STATUS: UNDETECTED</div>
+        <div class="status">SYSTEM STATUS: UNDETECTED</div>
         <h1 data-lang="hero_title">ELITE CS2 SOFTWARE</h1>
         <p data-lang="hero_desc">Experience absolute dominance with our high-performance toolkit. Advanced Aimbot, precise Visuals, and uncompromised security.</p>
     </div>
     
-    <div class="grid" id="pricing">
-        <div class="card popular">
-            <h3>Evelusion Loader v2.4</h3>
+    <!-- Красивая и ровная карточка скачивания -->
+    <div class="download-container" id="download">
+        <div class="download-card">
+            <h3>Evelusion Loader</h3>
             <div class="price">FREE <span>/ download</span></div>
             <ul class="features-list">
                 <li data-lang="f1">Bypass VAC & Secure</li>
                 <li data-lang="f2">Instant Auto-Update</li>
                 <li data-lang="f3">Config Cloud Storage</li>
             </ul>
-            <a href="https://github.com/your-username/your-repo/raw/main/Evelusion.exe" class="btn" download data-lang="btn_dl">DOWNLOAD LOADER</a>
+            <a href="https://github.com/MexriddinDev/OCS_XB/raw/main/Evelusion.exe" class="btn" download data-lang="btn_dl">DOWNLOAD LOADER</a>
         </div>
     </div>
     
@@ -194,6 +193,7 @@
     <footer>
         <div class="footer-warning" data-lang="footer_warn">Не предназначено для обычных пользователей</div>
         <div>© Evelusion CC. All rights reserved.</div>
+        <br>
         <button class="reset-link" onclick="resetKey()" data-lang="footer_reset">Сменить ключ доступа (Сбросить IP)</button>
     </footer>
     
