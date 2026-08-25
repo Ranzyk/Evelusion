@@ -55,7 +55,7 @@
         .grid { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 20px; animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
         .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px 20px; text-align: left; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
         .card.popular { border-color: var(--accent); animation: neonGlow 4s infinite; }
-        .card.popular::after { content: 'BEST'; position: absolute; top: 15px; right: -25px; background: var(--accent); color: #fff; font-size: 9px; font-weight: bold; padding: 3px 25px; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255,0,60,0.5); }
+        .card.popular::after { content: 'FREE'; position: absolute; top: 15px; right: -25px; background: var(--accent); color: #fff; font-size: 9px; font-weight: bold; padding: 3px 25px; transform: rotate(45deg); box-shadow: 0 0 10px rgba(255,0,60,0.5); }
         .card h3 { margin: 0 0 10px; font-size: 20px; }
         .price { font-size: 32px; font-weight: 900; color: #fff; margin: 15px 0; }
         .price span { font-size: 13px; color: var(--gray); font-weight: normal; }
@@ -78,6 +78,13 @@
         .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; }
         .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; }
         .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+
+        /* Admin Panel inside page */
+        #adminPanel { display: none; margin-top: 30px; padding: 20px; background: rgba(0,255,204,0.05); border: 1px solid var(--admin-color); border-radius: 10px; }
+        #adminPanel h3 { color: var(--admin-color); margin-top: 0; }
+        .gen-btn { background: var(--admin-color); color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        .gen-btn:hover { filter: brightness(1.1); }
+        #generatedKeysList { margin-top: 15px; font-family: monospace; font-size: 13px; color: var(--admin-color); word-break: break-all; }
 
         @media (min-width: 768px) {
             header { padding: 20px 50px; }
@@ -116,7 +123,7 @@
         </div>
         <div class="nav-right">
             <nav>
-                <a href="#pricing">Pricing</a>
+                <a href="#pricing">Download</a>
                 <a href="#forum">Community</a>
             </nav>
             <div class="social-icons">
@@ -137,37 +144,16 @@
     </div>
     
     <div class="grid" id="pricing">
-        <div class="card">
-            <h3>1 Day Pass</h3>
-            <div class="price">$1.99 <span>/ 24h</span></div>
-            <ul class="features-list">
-                <li>Full Feature Access</li>
-                <li>Instant Delivery</li>
-                <li>24/7 Support</li>
-            </ul>
-            <a href="https://t.me/evelusion_cc" target="_blank" class="btn">PURCHASE</a>
-        </div>
         <div class="card popular">
-            <h3>30 Days Pass</h3>
-            <div class="price">$7.99 <span>/ mo</span></div>
+            <h3>Evelusion Loader v2.4</h3>
+            <div class="price">FREE <span>/ download</span></div>
             <ul class="features-list">
-                <li>Full Feature Access</li>
-                <li>Priority Support</li>
-                <li>HWID Spoofer Included</li>
-                <li>Config Sharing</li>
+                <li>Bypass VAC & Secure</li>
+                <li>Instant Auto-Update</li>
+                <li>Config Cloud Storage</li>
             </ul>
-            <a href="https://t.me/evelusion_cc" target="_blank" class="btn">PURCHASE</a>
-        </div>
-        <div class="card">
-            <h3>Lifetime Access</h3>
-            <div class="price">$29.99 <span>/ life</span></div>
-            <ul class="features-list">
-                <li>Lifetime Updates</li>
-                <li>VIP Discord Role</li>
-                <li>All Features + Spoofer</li>
-                <li>Beta Access</li>
-            </ul>
-            <a href="https://t.me/evelusion_cc" target="_blank" class="btn">PURCHASE</a>
+            <!-- Сюда вставь прямую ссылку на скачивание твоего файла (например, на exe/zip на GitHub или сторонний обменник) -->
+            <a href="https://github.com/your-username/your-repo/raw/main/Evelusion.exe" class="btn" download>DOWNLOAD LOADER</a>
         </div>
     </div>
     
@@ -179,12 +165,20 @@
             <textarea id="contentInput" placeholder="Type your message..." rows="3" required></textarea>
             <button type="submit">Post Message</button>
         </form>
+
+        <!-- ADMIN PANEL (Видно только админам) -->
+        <div id="adminPanel">
+            <h3>👑 ADMIN PANEL</h3>
+            <p style="font-size:13px; color:var(--gray);">Generate single-use client access keys instantly:</p>
+            <button class="gen-btn" onclick="generateKey()">Generate New Key</button>
+            <div id="generatedKeysList"></div>
+        </div>
     </div>
     
     <script>
         let clientIP = "";
         
-        // 10 админских мастер-ключей (сложных)
+        // 10 админских ключей жестко вшитых прямо в HTML
         const ADMIN_KEYS = [
             "Evls-ADM99-xK9pL-Zq7Wv-81mN",
             "Evls-ADM88-yT2bH-Lm4Xp-33kQ",
@@ -213,17 +207,9 @@
             let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
             if (activeIPs[ip]) {
                 document.getElementById('bitlockerGate').style.display = 'none';
-                initSiteAnimations();
+                initSite();
             }
         }
-
-        const validKeys = [
-            "Evls-YhUebGRbNbzLCMpLgfLZ", "Evls-CnOWcQdfrRbSriytOaiA", "Evls-JYsJzEpXjqZTeBwbIhYe", "Evls-EMzPIvPPcPVjjrqkVgQY",
-            "Evls-CrCzrdNxhMgpIQOrOxap", "Evls-xGvqCfLfPSUINBByjChy", "Evls-xuBDEENLlgGmvlvdSuTg", "Evls-LIltJXdccgLxdWNZykko",
-            "Evls-LtxwnEwSkvepJxLkxmyO", "Evls-CWIPAUSuehSptEXRyqWL", "Evls-CrwsRcPTuJUtalHEEmro", "Evls-xvdJZyNnDCAzmrcxPrPE",
-            "Evls-wboYzRykNKrfbeLveVgy", "Evls-xnVIveHbmglPCDbkuqYp", "Evls-EGgjQMdcWIjbJpxSipev", "Evls-moKXjiKgxQreZBghZTHC",
-            "Evls-nFAqEYkXfmwdIyfPoZze", "Evls-ywZxGzzVnWJSiYyGezRi", "Evls-xXKiPfUYfPDVxseMuUKd", "Evls-UIjbMBNhSgsCRHOOcFhJ"
-        ];
 
         function checkBitlockKey() {
             const key = document.getElementById('bitKey').value.trim();
@@ -231,26 +217,48 @@
             let globalUsedKeys = JSON.parse(localStorage.getItem('evelusion_global_used_keys')) || [];
             let activeIPs = JSON.parse(localStorage.getItem('evelusion_ip_access')) || {};
             let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
 
-            // Проверка Админ-ключей (безлимитные для разных IP)
+            // Проверка админ-ключей
             if (ADMIN_KEYS.includes(key)) {
                 activeIPs[clientIP] = true;
                 admins[clientIP] = true;
                 localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
                 localStorage.setItem('evelusion_admins', JSON.stringify(admins));
                 msg.textContent = 'ADMIN ACCESS GRANTED!';
-                msg.style.color = '#00ffcc';
+                msg.style.color = 'var(--admin-color)';
                 unlockSite();
                 return;
             }
 
+            // Проверка сгенерированных админом ключей
+            let keyObj = customKeys.find(k => k.code === key);
+            if (keyObj) {
+                if (keyObj.used) {
+                    msg.textContent = 'Error: This key was already used!';
+                    msg.style.color = '#ff003c';
+                    return;
+                }
+                keyObj.used = true;
+                localStorage.setItem('evelusion_custom_keys', JSON.stringify(customKeys));
+                
+                activeIPs[clientIP] = true;
+                localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
+                
+                msg.textContent = 'Access granted! Decrypting...';
+                msg.style.color = '#00ff66';
+                unlockSite();
+                return;
+            }
+
+            // Обычная проверка
             if (globalUsedKeys.includes(key)) {
-                msg.textContent = 'Error: This key was already used on another IP device!';
+                msg.textContent = 'Error: Key already used on another device!';
                 msg.style.color = '#ff003c';
                 return;
             }
 
-            if (validKeys.includes(key) || (key.startsWith("Evls-") && key.length === 24)) {
+            if (key.startsWith("Evls-") && key.length === 24) {
                 globalUsedKeys.push(key);
                 activeIPs[clientIP] = true;
 
@@ -271,12 +279,12 @@
                 document.getElementById('bitlockerGate').style.opacity = '0';
                 setTimeout(() => {
                     document.getElementById('bitlockerGate').style.display = 'none';
-                    initSiteAnimations();
+                    initSite();
                 }, 500);
             }, 1000);
         }
 
-        function initSiteAnimations() {
+        function initSite() {
             if (!sessionStorage.getItem('visited')) {
                 sessionStorage.setItem('visited', 'true');
                 setTimeout(() => {
@@ -286,12 +294,36 @@
                 document.getElementById('loader').style.display = 'none';
             }
             loadPosts();
+            checkAdminPanel();
+        }
+
+        function checkAdminPanel() {
+            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
+            if (admins[clientIP]) {
+                document.getElementById('adminPanel').style.display = 'block';
+                renderKeysList();
+            }
+        }
+
+        function generateKey() {
+            const randomStr = Math.random().toString(36).substring(2, 9).toUpperCase();
+            const newKey = `Evls-${randomStr}-${Math.floor(1000 + Math.random() * 9000)}`;
+            let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
+            customKeys.push({code: newKey, used: false});
+            localStorage.setItem('evelusion_custom_keys', JSON.stringify(customKeys));
+            renderKeysList();
+        }
+
+        function renderKeysList() {
+            let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
+            const list = document.getElementById('generatedKeysList');
+            list.innerHTML = customKeys.map(k => `<div>${k.code} — [${k.used ? 'USED' : 'ACTIVE'}]</div>`).join('');
         }
 
         function loadPosts() {
             const container = document.getElementById('posts-container');
             const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [
-                {id: 1, author: 'System', content: 'Welcome to Evelusion community!', isAdmin: true}
+                {author: 'System', content: 'Welcome to Evelusion community!', isAdmin: true}
             ];
             let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
             
@@ -320,10 +352,7 @@
 
         function deletePost(index) {
             let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
-            if (!admins[clientIP]) {
-                alert("Access denied!");
-                return;
-            }
+            if (!admins[clientIP]) return;
             const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
             posts.splice(index, 1);
             localStorage.setItem('evelusion_posts', JSON.stringify(posts));
