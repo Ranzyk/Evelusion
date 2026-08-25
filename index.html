@@ -66,22 +66,11 @@
         .btn:hover { filter: brightness(1.2); box-shadow: 0 0 30px rgba(255,0,60,0.8); transform: scale(1.02); }
         .btn:active { transform: scale(0.98); }
         
-        .section { max-width: 800px; margin: 0 auto 50px; padding: 25px 20px; background: var(--card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: fadeIn 1s ease 0.6s both; }
-        .section h2 { margin-top: 0; margin-bottom: 20px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-        .forum-post { border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 14px; word-break: break-word; display: flex; justify-content: space-between; align-items: center; animation: fadeIn 0.4s ease; }
-        .forum-post b { color: var(--accent); }
-        .forum-post.admin-post b { color: var(--admin-color); text-shadow: 0 0 10px rgba(0,255,204,0.4); }
-        .admin-badge { background: rgba(0,255,204,0.15); color: var(--admin-color); border: 1px solid var(--admin-color); font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 8px; }
-        .delete-btn { background: none; border: none; color: #ff003c; cursor: pointer; font-size: 12px; transition: 0.2s; }
-        .delete-btn:hover { color: #fff; }
+        .section { max-width: 800px; margin: 0 auto 50px; padding: 30px 20px; background: var(--card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; animation: fadeIn 1s ease 0.6s both; }
+        .section h2 { margin-top: 0; margin-bottom: 15px; font-size: 22px; }
+        .section p { color: var(--gray); font-size: 15px; margin-bottom: 25px; }
 
-        .forum-form { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
-        .forum-form input, .forum-form textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; color: #fff; font-size: 14px; transition: 0.3s; }
-        .forum-form input:focus, .forum-form textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 15px rgba(255,0,60,0.2); }
-        .forum-form button { background: var(--accent); border: none; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .forum-form button:hover { filter: brightness(1.2); box-shadow: 0 0 20px rgba(255,0,60,0.5); }
-
-        #adminPanel { display: none; margin-top: 30px; padding: 20px; background: rgba(0,255,204,0.05); border: 1px solid var(--admin-color); border-radius: 10px; }
+        #adminPanel { display: none; margin-top: 30px; padding: 20px; background: rgba(0,255,204,0.05); border: 1px solid var(--admin-color); border-radius: 10px; text-align: left; }
         #adminPanel h3 { color: var(--admin-color); margin-top: 0; }
         .gen-btn { background: var(--admin-color); color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
         .gen-btn:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(0,255,204,0.5); }
@@ -128,7 +117,7 @@
         <div class="nav-right">
             <nav>
                 <a href="#download" data-lang="nav_dl">Download</a>
-                <a href="#forum" data-lang="nav_comm">Community</a>
+                <a href="#support" data-lang="nav_comm">Support</a>
             </nav>
             <select id="langSwitch" onchange="changeLanguage(this.value)">
                 <option value="en">EN</option>
@@ -171,17 +160,13 @@
         </div>
     </div>
     
-    <div class="section" id="forum">
-        <h2 data-lang="forum_title">Community & Discussion</h2>
-        <div id="posts-container"></div>
-        <form class="forum-form" onsubmit="addPost(event)">
-            <input type="text" id="authorInput" placeholder="Your Name" required data-lang-ph="ph_name">
-            <textarea id="contentInput" placeholder="Type your message..." rows="3" required data-lang-ph="ph_msg"></textarea>
-            <button type="submit" data-lang="btn_post">Post Message</button>
-        </form>
+    <div class="section" id="support">
+        <h2 data-lang="support_title">Support & Questions</h2>
+        <p data-lang="support_desc">Have any questions, need config help or found a bug? Join our official Discord community and ask our staff directly!</p>
+        <a href="https://discord.gg/6CYQKdXERE" target="_blank" class="btn" style="max-width:300px; margin:0 auto;" data-lang="btn_discord">JOIN DISCORD CHANNEL</a>
 
         <div id="adminPanel">
-            <h3>👑 ADMIN PANEL</h3>
+            <h3>👑 MASTER ADMIN PANEL</h3>
             <p style="font-size:13px; color:var(--gray);" data-lang="admin_desc">Generate single-use client access keys instantly:</p>
             <button class="gen-btn" onclick="generateKey()" data-lang="btn_gen">Generate New Key</button>
             <div id="generatedKeysList"></div>
@@ -197,86 +182,85 @@
     
     <script>
         let clientIP = "";
-        const ADMIN_KEYS = [
-            "Evls-ADM99-xK9pL-Zq7Wv-81mN", "Evls-ADM88-yT2bH-Lm4Xp-33kQ",
-            "Evls-ADM77-wR5jF-Rt9Vc-55dL", "Evls-ADM66-qP1dN-Ks2Xz-77jW",
-            "Evls-ADM55-zL8sM-Jp6Yt-99bV", "Evls-ADM44-vK3gC-Hn1Qw-22xR",
-            "Evls-ADM33-bM7xL-Fx8Zk-44cP", "Evls-ADM22-nX4vP-Dc5Jm-66sT",
-            "Evls-ADM11-cH9zW-Sb3Yv-88fG", "Evls-ADM00-jP2kQ-Vx7Nm-11dL"
+        
+        // 2 Главных Админ-ключа (Супер-админы с правами редакции сайта)
+        const MASTER_ADMIN_KEYS = [
+            "Evls-MASTER-ADM-777999-X",
+            "Evls-MASTER-ADM-888111-Y"
         ];
 
         const translations = {
             en: {
                 status: "SYSTEM STATUS: UNDETECTED", hero_title: "ELITE CS2 SOFTWARE", hero_desc: "Experience absolute dominance with our high-performance toolkit.",
                 f1: "Bypass VAC & Secure", f2: "Instant Auto-Update", f3: "Config Cloud Storage", btn_dl: "DOWNLOAD LOADER",
-                forum_title: "Community & Discussion", ph_name: "Your Name", ph_msg: "Type your message...", btn_post: "Post Message",
+                support_title: "Support & Questions", support_desc: "Have any questions, need config help or found a bug? Join our official Discord community and ask our staff directly!", btn_discord: "JOIN DISCORD CHANNEL",
                 admin_desc: "Generate single-use client access keys instantly:", btn_gen: "Generate New Key",
                 footer_warn: "Not intended for regular users", footer_reset: "Change Access Key (Reset IP)",
-                nav_dl: "Download", nav_comm: "Community"
+                nav_dl: "Download", nav_comm: "Support"
             },
             ru: {
                 status: "СТАТУС СИСТЕМЫ: UNDETECTED", hero_title: "ЭЛИТНЫЙ СОФТ ДЛЯ CS2", hero_desc: "Добейтесь абсолютного превосходства с нашим софтом.",
                 f1: "Обход VAC и Защита", f2: "Моментальное автообновление", f3: "Облачное хранилище конфигов", btn_dl: "СКАЧАТЬ ЛОАДЕР",
-                forum_title: "Форум сообщества", ph_name: "Ваше имя", ph_msg: "Введите сообщение...", btn_post: "Отправить",
+                support_title: "Поддержка и Вопросы", support_desc: "Есть вопросы, нужна помощь с конфигами или нашли баг? Заходите в наш официальный Discord-канал и спрашивайте саппортов!", btn_discord: "ПРИСОЕДИНИТСЯ К DISCORD",
                 admin_desc: "Генерация одноразовых ключей доступа:", btn_gen: "Сгенерировать ключ",
                 footer_warn: "Не предназначено для обычных пользователей", footer_reset: "Сменить ключ доступа (Сбросить IP)",
-                nav_dl: "Скачать", nav_comm: "Сообщество"
+                nav_dl: "Скачать", nav_comm: "Поддержка"
             },
             es: {
                 status: "ESTADO: UNDETECTED", hero_title: "SOFTWARE ELITE CS2", hero_desc: "Experimenta el dominio absoluto con nuestro kit.",
                 f1: "Bypass VAC y Seguro", f2: "Auto-actualización", f3: "Cloud Configs", btn_dl: "DESCARGAR",
-                forum_title: "Comunidad", ph_name: "Tu Nombre", ph_msg: "Escribe tu mensaje...", btn_post: "Enviar",
+                support_title: "Soporte y Preguntas", support_desc: "¿Tienes dudas o necesitas ayuda? ¡Únete a nuestro canal de Discord oficial!", btn_discord: "UNIRSE A DISCORD",
                 admin_desc: "Generar claves de acceso:", btn_gen: "Generar Clave",
                 footer_warn: "No apto para usuarios comunes", footer_reset: "Cambiar Clave (Restablecer IP)",
-                nav_dl: "Descargar", nav_comm: "Comunidad"
+                nav_dl: "Descargar", nav_comm: "Soporte"
             },
             kk: {
                 status: "ЖҮЙЕ КҮЙІ: АНЫҚТАЛҒАН ЖОҚ", hero_title: "ЭЛИТАЛЫҚ CS2 БАҒДАРЛАМАСЫ", hero_desc: "Біздің жоғары өнімді құралдар жиынтығымен абсолютті үстемдікке қол жеткізіңіз.",
                 f1: "VAC айналып өту және қауіпсіздік", f2: "Лезде автоматты жаңарту", f3: "Конфигурацияларды бұлтты сақтау", btn_dl: "ЛОДЕРДІ ЖҮКТЕП АЛУ",
-                forum_title: "Қауымдастық және талқылау", ph_name: "Сіздің атыңыз", ph_msg: "Хабарлама енгізіңіз...", btn_post: "Жіберу",
+                support_title: "Қолдау және сұрақтар", support_desc: "Сұрақтарыңыз бар ма немесе қате таптыңыз ба? Discord арнамызға қосылыңыз!", btn_discord: "DISCORD ҚОСЫЛУ",
                 admin_desc: "Бір реттік кіру кілттерін жасау:", btn_gen: "Жаңа кілт жасау",
                 footer_warn: "Қарапайым қолданушыларға арналмаған", footer_reset: "Қолжетімділік кілтін ауыстыру (IP тазарту)",
-                nav_dl: "Жүктеу", nav_comm: "Қауымдастық"
+                nav_dl: "Жүктеу", nav_comm: "Қолдау"
             },
             ko: {
                 status: "시스템 상태: 감지됨 없음", hero_title: "엘리트 CS2 소프트웨어", hero_desc: "최고의 툴킷으로 절대적인 우위를 경험하세요.",
                 f1: "VAC 우회 및 보안", f2: "즉시 자동 업데이트", f3: "설정 클라우드 스토리지", btn_dl: "로더 다운로드",
-                forum_title: "커뮤니티 및 토론", ph_name: "이름", ph_msg: "메시지 입력...", btn_post: "게시",
+                support_title: "지원 및 질문", support_desc: "질문이 있거나 설정에 도움이 필요하신가요? 공식 디스코드 채널에 참여하세요!", btn_discord: "디스코드 참여",
                 admin_desc: "일회용 접근 키 생성:", btn_gen: "새 키 생성",
                 footer_warn: "일반 사용자용이 아님", footer_reset: "액세스 키 변경 (IP 재설정)",
-                nav_dl: "다운로드", nav_comm: "커뮤니티"
+                nav_dl: "다운로드", nav_comm: "지원"
             },
             ja: {
                 status: "システムステータス: 未検出", hero_title: "エリートCS2ソフトウェア", hero_desc: "究極のツールキットで圧倒的な優位性を体験してください。",
                 f1: "VACバイパス＆セキュリティ", f2: "インスタント自動更新", f3: "設定クラウドストレージ", btn_dl: "ローダーをダウンロード",
-                forum_title: "コミュニティとディスカッション", ph_name: "あなたの名前", ph_msg: "メッセージを入力...", btn_post: "投稿",
+                support_title: "サポートと質問", support_desc: "質問がありますか？公式Discordチャンネルに参加してスタッフに直接聞いてください！", btn_discord: "DISCORDに参加",
                 admin_desc: "ワンタイムアクセスキーの生成:", btn_gen: "新しいキーを生成",
                 footer_warn: "一般ユーザー向けではありません", footer_reset: "アクセスキーを変更 (IPリセット)",
-                nav_dl: "ダウンロード", nav_comm: "コミュニティ"
+                nav_dl: "ダウンロード", nav_comm: "サポート"
             },
             zh: {
                 status: "系统状态: 未被检测", hero_title: "精英 CS2 软件", hero_desc: "体验我们的高性能工具包带来的绝对统治力。",
                 f1: "绕过 VAC 与安全", f2: "即时自动更新", f3: "配置云存储", btn_dl: "下载加载器",
-                forum_title: "社区与讨论", ph_name: "你的名字", ph_msg: "输入你的消息...", btn_post: "发布",
+                support_title: "支持与提问", support_desc: "有任何问题或需要帮助？加入我们的官方 Discord 频道！", btn_discord: "加入 DISCORD",
                 admin_desc: "立即生成一次性客户端访问密钥:", btn_gen: "生成新密钥",
                 footer_warn: "不适合普通用户", footer_reset: "更改访问密钥 (重置 IP)",
-                nav_dl: "下载", nav_comm: "社区"
+                nav_dl: "下载", nav_comm: "支持"
             },
             pl: {
                 status: "STATUS SYSTEMU: NIEWYKRYTY", hero_title: "ELITARNE OPROGRAMOWANIE CS2", hero_desc: "Poczuj absolutną dominację dzięki naszemu zestawowi.",
                 f1: "Obejście VAC i Bezpieczeństwo", f2: "Natychmiastowa aktualizacja", f3: "Chmura konfiguracji", btn_dl: "POBIERZ LOADER",
-                forum_title: "Społeczność i Dyskusja", ph_name: "Twoje Imię", ph_msg: "Wpisz wiadomość...", btn_post: "Wyślij",
+                support_title: "Wsparcie i Pytania", support_desc: "Masz pytania lub znalazłeś błąd? Dołącz do naszego oficjalnego kanału Discord!", btn_discord: "DOŁĄCZ DO DISCORD",
                 admin_desc: "Generuj jednorazowe klucze dostępu:", btn_gen: "Generuj klucz",
                 footer_warn: "Nieprzeznaczone dla zwykłych użytkowników", footer_reset: "Zmień klucz (Resetuj IP)",
-                nav_dl: "Pobierz", nav_comm: "Społeczność"
+                nav_dl: "Pobierz", nav_comm: "Wsparcie"
             },
             de: {
                 status: "SYSTEMSTATUS: UNERKANNT", hero_title: "ELITE CS2 SOFTWARE", hero_desc: "Erlebe absolute Dominanz mit unserem High-Performance-Toolkit.",
                 f1: "VAC-Bypass & Sicher", f2: "Sofortiges Auto-Update", f3: "Config Cloud-Speicher", btn_dl: "LOADER HERUNTERLADEN",
-                forum_title: "Community & Diskussion", ph_name: "Dein Name", ph_msg: "Nachricht eingeben...", btn_post: "Absenden",
+                support_title: "Support & Fragen", support_desc: "Hast du Fragen oder einen Bug gefunden? Trete unserem offiziellen Discord-Kanal bei!", btn_discord: "DISCORD BEITRETEN",
                 admin_desc: "Einmalige Zugangsschlüssel generieren:", btn_gen: "Schlüssel generieren",
                 footer_warn: "Nicht für normale Benutzer bestimmt", footer_reset: "Zugangsschlüssel ändern (IP zurücksetzen)",
-                nav_dl: "Herunterladen", nav_comm: "Community"
+                nav_dl: "Herunterladen", nav_comm: "Support"
             }
         };
 
@@ -325,12 +309,12 @@
             let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
             let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
 
-            if (ADMIN_KEYS.includes(key)) {
+            if (MASTER_ADMIN_KEYS.includes(key)) {
                 activeIPs[clientIP] = true;
                 admins[clientIP] = true;
                 localStorage.setItem('evelusion_ip_access', JSON.stringify(activeIPs));
                 localStorage.setItem('evelusion_admins', JSON.stringify(admins));
-                msg.textContent = 'ADMIN ACCESS GRANTED!';
+                msg.textContent = 'MASTER ADMIN ACCESS GRANTED!';
                 msg.style.color = 'var(--admin-color)';
                 unlockSite();
                 return;
@@ -401,7 +385,6 @@
             } else {
                 document.getElementById('loader').style.display = 'none';
             }
-            loadPosts();
             checkAdminPanel();
         }
 
@@ -433,58 +416,6 @@
             let customKeys = JSON.parse(localStorage.getItem('evelusion_custom_keys')) || [];
             const list = document.getElementById('generatedKeysList');
             list.innerHTML = customKeys.map(k => `<div>${k.code} — [${k.used ? 'USED' : 'ACTIVE'}]</div>`).join('');
-        }
-
-        // Автосинхронизация сообщений форума для ВСЕХ через localStorage события + интервал
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'evelusion_posts') {
-                loadPosts();
-            }
-        });
-
-        setInterval(loadPosts, 1000);
-
-        function loadPosts() {
-            const container = document.getElementById('posts-container');
-            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [
-                {author: 'System', content: 'Welcome to Evelusion community!', isAdmin: true}
-            ];
-            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
-            
-            container.innerHTML = posts.map((p, index) => {
-                let badge = p.isAdmin ? '<span class="admin-badge">ADMIN</span>' : '';
-                let postClass = p.isAdmin ? 'forum-post admin-post' : 'forum-post';
-                let deleteBtn = admins[clientIP] ? `<button class="delete-btn" onclick="deletePost(${index})">[Delete]</button>` : '';
-                return `<div class="${postClass}"><div><b>${escapeHtml(p.author)}</b>${badge}: ${escapeHtml(p.content)}</div>${deleteBtn}</div>`;
-            }).join('');
-        }
-
-        function addPost(e) {
-            e.preventDefault();
-            const author = document.getElementById('authorInput').value;
-            const content = document.getElementById('contentInput').value;
-            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
-            const isAdmin = admins[clientIP] ? true : false;
-
-            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
-            posts.push({author, content, isAdmin});
-            localStorage.setItem('evelusion_posts', JSON.stringify(posts));
-            document.getElementById('authorInput').value = '';
-            document.getElementById('contentInput').value = '';
-            loadPosts();
-        }
-
-        function deletePost(index) {
-            let admins = JSON.parse(localStorage.getItem('evelusion_admins')) || {};
-            if (!admins[clientIP]) return;
-            const posts = JSON.parse(localStorage.getItem('evelusion_posts')) || [];
-            posts.splice(index, 1);
-            localStorage.setItem('evelusion_posts', JSON.stringify(posts));
-            loadPosts();
-        }
-
-        function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
     </script>
 </body>
